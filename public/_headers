@@ -8,6 +8,12 @@
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# no-transform above stops Cloudflare from adding its Web Analytics script to a page. It also turns compression off, which
+# a page of 1 KB can spare and the file of figures can't.
+/take-home/areas.json
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
 # These names change with their content, so a browser may use its copy at once and check it afterwards. They are not
