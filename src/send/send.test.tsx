@@ -44,16 +44,22 @@ describe("the form", () => {
     expect(letters).toEqual([{ code: "PT", figure: "PT_958.8_14_gross_2025", how: "Table 3 of www.ine.pt", name: "", email: "ana@example.org", subject: "" }]);
     expect(address()).toBe(PAGE);
   });
-  it("needs to know how they know, and takes the reader to it", async () => {
+  it.each([[PAGE, "How do you know?", "Say how you know."], ["/country/PT/send", "What looks wrong, and how do you know?", "Say what looks wrong."]])("asks at %s: %s", async (page, question, missing) => {
+    open(page);
+    await screen.findByLabelText(question);
+    await press();
+    expect(screen.getByText(`${missing} A few words will do.`)).toBeTruthy();
+  });
+  it("needs a few words, and takes the reader to it", async () => {
     const letters = answers();
     open("/country/PT/send");
     const field = await how();
     expect(screen.queryByText("Figure")).toBeNull();
     await press();
     expect(document.activeElement).toBe(field);
-    expect(screen.getByText(/Say how you know/).id).toBe(field.getAttribute("aria-describedby")!.split(" ")[1]);
+    expect(screen.getByText(/Say what looks wrong/).id).toBe(field.getAttribute("aria-describedby")!.split(" ")[1]);
     await userEvent.type(field, "I do payroll");
-    expect(screen.queryByText(/Say how you know/)).toBeNull();
+    expect(screen.queryByText(/Say what looks wrong/)).toBeNull();
     expect(letters).toEqual([]);
   });
   it("sends once, however often the button is pressed", async () => {

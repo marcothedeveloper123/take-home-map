@@ -7,7 +7,7 @@ export interface Letter {
   code: string;
   /** The reader's figure as it stands in the address, such as PT_958.8_14_gross_2025. Empty without one. */
   figure: string;
-  /** How they know. Any source counts, with or without a link. */
+  /** How they know, and without a figure what looks wrong. Any source counts, with or without a link. */
   how: string;
   name: string;
   email: string;
@@ -49,7 +49,7 @@ export function checkLetter(raw: unknown, areas: Area[]): { problems: Problems }
   if (!area) problems.code = "This country isn’t on the map.";
   if (damaged || Object.keys(changes).length > 1 || Boolean(change) !== Boolean(letter.figure)) problems.figure = "This figure can’t be used.";
   if (letter.subject) problems.subject = "Leave this empty.";
-  if (!typed.how) problems.how = "Say how you know. A few words will do.";
+  if (!typed.how) problems.how = `Say ${change ? "how you know" : "what looks wrong"}. A few words will do.`;
   else if (letter.how.length > LONGEST.how) problems.how = tooLong("how");
   if (letter.name.length > LONGEST.name) problems.name = tooLong("name");
   if (typed.email && !isEmail(typed.email)) problems.email = "Check the address, or leave it empty.";
