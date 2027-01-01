@@ -117,7 +117,7 @@ This figure is an estimate.
 This figure is an estimate.
 
 - [Eurostat Structure of Earnings Survey, 2022](https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en). Year: 2022. Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included. [Exact figure as raw data](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=LT).
-- See also: [LRT, report on the agency’s figure](https://www.lrt.lt/en/news-in-english/19/2849256/average-monthly-wage-in-lithuania-rises-to-eur1-514-sodra).
+- See also: [Sodra, residents’ earnings in late 2025](https://sodra.lt/wp-content/uploads/2026/02/20260224_Sodra_2025-4-ketvircio-darbo-pajamu-apzvalga.pdf).
 
 ## Luxembourg
 
