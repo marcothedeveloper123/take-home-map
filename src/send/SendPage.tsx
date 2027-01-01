@@ -25,8 +25,8 @@ function Letter({ area, areas }: { area: Area; areas: Area[] }) {
   }, [sent]);
   return (
     <>
-      <h1 ref={title} tabIndex={-1} className="text-title outline-none">{sent ? "Sent" : change ? "Send us this figure" : "Send us a source"}</h1>
-      {sent ? <p className="mt-2">Thank you. The map changes only after we check the source.</p> : <SendForm area={area} letter={letter} {...(change && { change })} />}
+      <h1 ref={title} tabIndex={-1} className="text-title outline-none">{sent ? "Sent" : change ? "Send us this figure" : "Tell us what looks wrong"}</h1>
+      {sent ? <p className="mt-2">Thank you, we have it. We look for an official figure behind it, and the map changes only when we find one.</p> : <SendForm area={area} letter={letter} {...(change && { change })} />}
       <p className="mt-4 flex flex-wrap gap-x-6">
         <Link href={href(`/country/${area.code}`)} className="link py-1.5">Back to {area.name}</Link>
         {sent && change && <Link href={href("/")} className="link py-1.5">See {mine ? "your" : "the reader’s"} map</Link>}
@@ -35,7 +35,7 @@ function Letter({ area, areas }: { area: Area; areas: Area[] }) {
   );
 }
 
-/** Where a reader sends us a better figure or source for one country. */
+/** Where a reader sends us a better figure for one country, or says why ours looks wrong. */
 export function SendPage({ code }: { code: string }) {
   const { loading, retry, href } = useSite();
   const areas = loading.status === "ready" ? loading.areas : [];

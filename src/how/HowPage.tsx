@@ -70,7 +70,7 @@ export function HowPage() {
           <h2 className="mt-7 text-large">When you change a figure</h2>
           <p className="mt-2">Your version stays in the address of the page. Nobody else sees it until you send them the link, and the published map doesn’t change.</p>
           <p className="mt-2">Your figure goes through the same steps as ours: payments a year, pay growth, the exchange rate, tax and prices.</p>
-          <p className="mt-2">You can send it to us from the country’s page, with a link to its official source. We put the four questions to that source, and the map changes only after that.</p>
+          <p className="mt-2">You can send it to us from the country’s page, and say how you know. Any source helps us. We then look for an official figure behind it, and the map changes only when we find one that passes the four questions.</p>
           <Link href={href("/")} className="link mt-7 inline-block py-1">See the map</Link>
         </div>
       </div>

@@ -21,7 +21,7 @@ Then open http://localhost:4180. Other devices on your network can open it too, 
 
 ## Help with it
 
-The most useful thing you can do is correct a figure. Send it from the country's page with "Know a better source?", [report it in an issue](https://github.com/marcothedeveloper123/take-home-map/issues/new/choose) with a link to an official source, or change it yourself: one country is one line in [`data/medians.csv`](data/medians.csv). [CONTRIBUTING.md](CONTRIBUTING.md) goes through an example file by file and says what makes a good source.
+The most useful thing you can do is correct a figure. Send it from the country's page with "Does this look wrong?", [report it in an issue](https://github.com/marcothedeveloper123/take-home-map/issues/new/choose) with a link to an official source, or change it yourself: one country is one line in [`data/medians.csv`](data/medians.csv). [CONTRIBUTING.md](CONTRIBUTING.md) goes through an example file by file and says what makes a good source.
 
 Please don't post your own payslip. One person's pay can't show the median, and everything in an issue is public.
 

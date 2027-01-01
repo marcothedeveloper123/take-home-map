@@ -1,6 +1,6 @@
 # How the site is put together
 
-The site is a set of static files, with one small program on the server that turns the form into an email. It has no account and no database. It loads one file of figures, draws the map from outlines that are part of the page, and keeps a reader's changes in the page's address.
+The site is a set of static files, with one small program on the server that stores what readers send with the form. Readers have no account. The site loads one file of figures, draws the map from outlines that are part of the page, and keeps a reader's changes in the page's address.
 
 ## From a published number to the map
 
@@ -12,12 +12,13 @@ The site is a set of static files, with one small program on the server that tur
 
 A reader's own figure enters at step 4. `src/lib/share.ts` writes it into the address and reads it back, and it then goes through the same calculation as a published one.
 
-## From the form to our mailbox
+## From the form to our file
 
 1. A reader opens the form at `/country/CODE/send`, from their own version of a figure or from the sources on a country's page. The map itself never mentions it. `src/send/` holds the form. What they type stays in the page's memory (`kept.ts`), never in the address or on their device.
 2. `src/send/letter.ts` checks what they typed. `post.ts` sends it to one address, `/send` under the path the site lives under.
 3. `worker/index.ts` answers that address. It accepts only our own site, limits how often anyone can send, and runs the same check again, because anyone can send it anything.
-4. `worker/email.ts` writes one plain email, and Cloudflare sends it to us. The Worker keeps nothing, logs nothing and never opens the reader's link.
+4. `worker/row.ts` adds our own figure at that moment and a link to the map, and `store.ts` adds the row to a small database at Cloudflare. The Worker logs nothing, never opens a link in the text, and has no address that gives a row back.
+5. `npm run inbox` moves the rows to `private/feedback.csv` on our own computer. `scripts/inbox/move.ts` takes a row out of the database only after reading it back from the file.
 
 Only the answer 204 counts as sent. On a host without the Worker, such as `npm run site`, the form therefore says that the message wasn't sent and gives our email address.
 
@@ -30,7 +31,7 @@ Only the answer 204 counts as sent. On a host without the Worker, such as `npm r
 | `front/` | The first screen: title, key, and the panels that open over the map |
 | `map/` | The map: its outlines, zooming, and where each figure fits |
 | `country/` | A country's payslip, its explanations and the form for a reader's own figure |
-| `send/` | The form that sends us a figure or a source. The Worker uses its check too |
+| `send/` | The form with which a reader says that a figure looks wrong. The Worker uses its check too |
 | `how/` | The page "How we check" |
 | `parts/` | Small pieces that several screens use, such as links and the key |
 | `testing/` | What tests share, with a copy of the figures that never changes |
@@ -57,7 +58,7 @@ Only the answer 204 counts as sent. On a host without the Worker, such as `npm r
 | What opens when a step is tapped | `src/country/explain.ts` |
 | The colours of pay | `src/lib/colour.ts`. `src/lib/tone.ts` picks readable text for each |
 | What the form asks, and what it accepts | `src/send/SendForm.tsx` and `src/send/letter.ts` |
-| The email that the form becomes | `worker/email.ts` |
+| What a message is stored as | `worker/row.ts`, a new file in `worker/migrations/`, and `scripts/inbox/table.ts` |
 | The questions on "How we check" | `src/how/HowPage.tsx` |
 | The sizes of figures on the map | `src/map/lettering.ts` and `src/map/labels.ts` |
 | Which time zone belongs to which country | `src/lib/zones.ts` |

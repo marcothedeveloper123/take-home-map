@@ -1,4 +1,4 @@
-// How the site would run on Cloudflare: files, and one address that turns the form into an email. See docs/hosting.md.
+// How the site would run on Cloudflare: files, and one address that stores what the form sends. See docs/hosting.md.
 // It has no route and no address on purpose, so a deploy by mistake reaches nobody.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -14,8 +14,9 @@
     // The form sends here. Every other address is a file and doesn't run the Worker.
     "run_worker_first": ["/take-home/send"]
   },
-  // The Worker can send from this one address to this one address. Never add "remote": it would send real emails while testing.
-  "send_email": [{ "name": "EMAIL", "destination_address": "apps@bottaro.me", "allowed_sender_addresses": ["take-home-map@projects.bottaro.me"] }],
+  // What readers send, until `npm run inbox` has moved it. Wrangler finds the database by its name, so its id stays out of
+  // the repository. Never add "remote": tests would then write to the real one.
+  "d1_databases": [{ "binding": "LETTERS", "database_name": "take-home-map", "jurisdiction": "eu", "migrations_dir": "worker/migrations" }],
   // Against floods: how many letters one internet address, and everyone together, can send in 60 seconds.
   "ratelimits": [
     { "name": "PER_READER", "namespace_id": "3501", "simple": { "limit": 5, "period": 60 } },

@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ADDRESS } from "../lib/contact.ts";
 import { freshTab, open } from "../testing/browser.tsx";
-import { answers, link, press } from "../testing/letters.ts";
+import { answers, how, press } from "../testing/letters.ts";
 
 freshTab();
 afterEach(() => vi.restoreAllMocks());
@@ -15,12 +15,12 @@ describe("a letter that doesn't go", () => {
   it("keeps everything when it fails, and can send it again", async () => {
     const letters = answers(502, new TypeError("gone"), 404, 200, 429, 204);
     open(PAGE);
-    await userEvent.type(await link(), "https://www.ine.pt/pay");
+    await userEvent.type(await how(), "My union says so");
     for (const title of ["It wasn’t sent", "It wasn’t sent", "It wasn’t sent", "It wasn’t sent", "Too many messages at once"]) {
       await press();
       await waitFor(() => expect(screen.getByRole("alert").textContent).toContain(title));
       expect(screen.getByRole("link", { name: ADDRESS }).getAttribute("href")).toBe(`mailto:${ADDRESS}`);
-      expect((await link()).value).toBe("https://www.ine.pt/pay");
+      expect((await how()).value).toBe("My union says so");
     }
     await press();
     expect(await screen.findByRole("heading", { name: "Sent" })).toBeTruthy();
@@ -29,7 +29,7 @@ describe("a letter that doesn't go", () => {
   it("says when nobody answered, because the letter may have arrived", async () => {
     answers(new DOMException("late", "TimeoutError"));
     open(PAGE);
-    await userEvent.type(await link(), "https://www.ine.pt/pay");
+    await userEvent.type(await how(), "My union says so");
     await press();
     expect((await screen.findByRole("alert")).textContent).toContain("It may have arrived");
   });
@@ -37,13 +37,13 @@ describe("a letter that doesn't go", () => {
     const letters = answers();
     const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
     open(PAGE);
-    await userEvent.type(await link(), "https://www.ine.pt/pay");
+    await userEvent.type(await how(), "My union says so");
     await press();
     expect((await screen.findByRole("alert")).textContent).toContain("You’re offline");
     expect(letters).toEqual([]);
     online.mockReturnValue(true);
     dispatchEvent(new Event("online"));
     await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
-    expect((await link()).value).toBe("https://www.ine.pt/pay");
+    expect((await how()).value).toBe("My union says so");
   });
 });

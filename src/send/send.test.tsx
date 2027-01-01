@@ -3,7 +3,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { address, freshTab, ok, open } from "../testing/browser.tsx";
-import { answers, link, press } from "../testing/letters.ts";
+import { answers, how, press } from "../testing/letters.ts";
 
 freshTab();
 afterEach(() => vi.restoreAllMocks());
@@ -22,7 +22,7 @@ describe("the way to the form", () => {
     open("/country/PT?my=PT_958.8_14_gross_2025");
     await screen.findByText(/This is a reader’s version/);
     expect(screen.queryByRole("link", { name: "Send it to us" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Know a better source?" }).getAttribute("href")).toBe(PAGE);
+    expect(screen.getByRole("link", { name: "Does this look wrong?" }).getAttribute("href")).toBe(PAGE);
   });
   it.each(["/", "/?pick=PT", "/?list", "/?my=PT_958.8_14_gross_2025"])("is not on the map at %s", async (page) => {
     open(page);
@@ -35,26 +35,25 @@ describe("the form", () => {
   it("sends what was typed, and says so", async () => {
     const letters = answers(204);
     open(PAGE);
-    await userEvent.type(await link(), "www.ine.pt/pay");
-    await userEvent.type(screen.getByLabelText("Message (optional)"), "Table 3");
+    await userEvent.type(await how(), "Table 3 of www.ine.pt");
     await userEvent.type(screen.getByLabelText("Email (optional)"), "ana@example.org");
     expect(address() + JSON.stringify({ ...sessionStorage, ...localStorage })).not.toMatch(/ine\.pt|Table|ana/);
     await press();
     const title = await screen.findByRole("heading", { level: 1, name: "Sent" });
     expect(document.activeElement).toBe(title);
-    expect(letters).toEqual([{ code: "PT", figure: "PT_958.8_14_gross_2025", source: "www.ine.pt/pay", message: "Table 3", name: "", email: "ana@example.org", subject: "" }]);
+    expect(letters).toEqual([{ code: "PT", figure: "PT_958.8_14_gross_2025", how: "Table 3 of www.ine.pt", name: "", email: "ana@example.org", subject: "" }]);
     expect(address()).toBe(PAGE);
   });
-  it("needs the link, and takes the reader to it", async () => {
+  it("needs to know how they know, and takes the reader to it", async () => {
     const letters = answers();
     open("/country/PT/send");
-    const field = await link();
+    const field = await how();
     expect(screen.queryByText("Figure")).toBeNull();
     await press();
     expect(document.activeElement).toBe(field);
-    expect(screen.getByText(/Add the link to the page/).id).toBe(field.getAttribute("aria-describedby")!.split(" ")[1]);
-    await userEvent.type(field, "https://www.ine.pt");
-    expect(screen.queryByText(/Add the link|Check the link/)).toBeNull();
+    expect(screen.getByText(/Say how you know/).id).toBe(field.getAttribute("aria-describedby")!.split(" ")[1]);
+    await userEvent.type(field, "I do payroll");
+    expect(screen.queryByText(/Say how you know/)).toBeNull();
     expect(letters).toEqual([]);
   });
   it("sends once, however often the button is pressed", async () => {
@@ -62,7 +61,7 @@ describe("the form", () => {
     const tries = vi.fn(() => new Promise<Response>((done) => { finish = done; }));
     vi.stubGlobal("fetch", (_: string, how?: RequestInit) => (how?.method === "POST" ? tries() : ok()));
     open(PAGE);
-    await userEvent.type(await link(), "https://www.ine.pt/pay");
+    await userEvent.type(await how(), "My union says so");
     await press();
     await userEvent.click(await screen.findByRole("button", { name: "Sending…" }));
     expect(tries).toHaveBeenCalledTimes(1);
@@ -71,10 +70,10 @@ describe("the form", () => {
   });
   it("still has what was typed after a look at the country's page", async () => {
     open(PAGE);
-    await userEvent.type(await link(), "https://www.ine.pt/pay");
+    await userEvent.type(await how(), "My union says so");
     await userEvent.click(screen.getByRole("link", { name: "Back to Portugal" }));
-    await userEvent.click(await screen.findByRole("link", { name: "Know a better source?" }));
-    expect((await link()).value).toBe("https://www.ine.pt/pay");
+    await userEvent.click(await screen.findByRole("link", { name: "Does this look wrong?" }));
+    expect((await how()).value).toBe("My union says so");
   });
   it("says when a country isn't on the map, and when the figures don't load", async () => {
     open("/country/XX/send");
@@ -82,6 +81,6 @@ describe("the form", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValueOnce(new Error("offline")).mockImplementation(ok));
     open("/country/PT/send");
     await userEvent.click(await screen.findByRole("button", { name: "Try again" }));
-    expect(await link()).toBeTruthy();
+    expect(await how()).toBeTruthy();
   });
 });

@@ -35,11 +35,14 @@ export function PrivacyPage() {
         <Part title="The country that stands out">
           Your browser’s time zone decides which country is raised when the map opens. This happens on your device. The time zone isn’t sent to us or saved.
         </Part>
-        <Part title="When you send us a figure or a source">
-          The form sends us the country, your figure if you changed one, the link, your message, and your name and email address if you give them. Both are optional, and we use the address only to answer you. All of it reaches us as one email and is kept nowhere else on this site. We rely on our legitimate interest in correcting the map. We delete the email once we have checked the source and answered you, if you asked for an answer.
+        <Part title="When you send us the form">
+          We store the country, our figure at that moment, your figure if you changed one, a link to your map, how you know, and your name and email address if you give them. Both are optional, and we use the address only to answer you. We use the rest to check the figure. We rely on our legitimate interest in correcting the map.
         </Part>
         <p className="mt-2">
-          <Words text="Cloudflare sends that email for us, and Apple’s iCloud holds our mailbox. For 31 days Cloudflare shows us that an email was sent, when, and for which country, without your words or your address. To stop floods of messages, it counts the messages from your IP address for one minute." />
+          Cloudflare keeps it in a database in the EU until we move it to a file on our own computer. Cloudflare can still restore it for up to 30 days after that. To stop floods of messages, Cloudflare counts the messages from your IP address for one minute.
+        </p>
+        <p className="mt-2">
+          We delete your name and email address once we have answered you or decided about the figure. We keep the rest as a record of that decision. To have all of it deleted, write to <Mail /> with the country and the day you sent it.
         </p>
         <Part title="When you write to us">
           <Words text="If you email us, we use your address and message to answer you. We delete them when they are no longer needed for that. Reports made on GitHub are public and follow [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)." />
