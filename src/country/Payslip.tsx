@@ -50,7 +50,10 @@ export function Payslip({ area, areas, from }: { area: Area; areas: Area[]; from
     if (!from) return;
     setStep(undefined);
     const field = (name: string) => slip.current?.querySelector<HTMLElement>(`[name="${name}"]`);
-    (field(STARTS[from] ?? "amount") ?? field("amount"))?.focus();
+    const start = field(STARTS[from] ?? "amount") ?? field("amount");
+    start?.focus({ preventScroll: true });
+    // High enough that an iPhone's keyboard, and the address Safari shows above it, leave the next line free.
+    start?.scrollIntoView?.({ block: "start" });
   }, [from]);
 
   const working = "change" in result ? changeWorking(area, result.change) : undefined;

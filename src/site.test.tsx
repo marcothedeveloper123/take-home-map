@@ -35,7 +35,7 @@ describe("changing a figure", () => {
     open("/country/PT");
     await screen.findByRole("button", { name: /^€1,186.55/ });
     await userEvent.click(screen.getByRole("button", { name: /^€1,186.55/ }));
-    await userEvent.click(screen.getByRole("link", { name: "Know a better figure?" }));
+    await userEvent.click(screen.getByRole("link", { name: "Does this look wrong?" }));
     await userEvent.type(screen.getByLabelText(/The median you know/), "958.80");
     expect(screen.getByText("€878")).toBeTruthy();
     expect(screen.getAllByText("Your version moves Portugal from 27th to 34th").length).toBeGreaterThan(0);

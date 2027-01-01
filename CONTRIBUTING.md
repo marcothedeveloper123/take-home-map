@@ -22,7 +22,7 @@ Link to the page or table where the number can be read, not to a news article ab
 
 ## Correct a country's figure
 
-If you would rather not edit files, use "Does this look wrong?" on the country's page of the site and say how you know. It reaches us privately. You can also [report the figure](https://github.com/marcothedeveloper123/take-home-map/issues/new/choose) in public, and someone else can make the change.
+If you would rather not edit files, tap "Does this look wrong?" on the country's page of the site. Type your figure and send it to us, or tell us what looks wrong without one, and say how you know. It reaches us privately. You can also [report the figure](https://github.com/marcothedeveloper123/take-home-map/issues/new/choose) in public, and someone else can make the change.
 
 To change it yourself, start with the steps under "Run it" in the [README](README.md). This example uses Norway. Suppose the statistics office had revised its monthly median from NOK 57,970 to NOK 58,500. That second number is made up for the example.
 

@@ -52,7 +52,7 @@ When the map opens, one country stands out with a tag, to show that countries ca
 
 ## A reader's own figure
 
-The site offers a change only on a country's payslip, under "How we work it out" and inside the explanation that opens when a reader taps a figure. Nothing is sent to the project, and the published figures stay as they are.
+The site offers a change only on a country's payslip, under "How we work it out" and inside the explanation that opens when a reader taps a figure. The link there reads "Does this look wrong?". Nothing is sent to the project unless the reader uses the form, and the published figures stay as they are.
 
 A reader's figure goes through the same steps. It can be for a month or a year, before or after tax, and for the years with known pay growth. The page's address keeps it after `my=`, as the reader typed it and before the step for prices, so it is shared only by sending the link.
 

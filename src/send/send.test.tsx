@@ -11,18 +11,18 @@ afterEach(() => vi.restoreAllMocks());
 const PAGE = "/country/PT/send?my=PT_958.8_14_gross_2025";
 
 describe("the way to the form", () => {
-  it("is beside the reader's own version, and not on somebody else's", async () => {
+  it("is beside the reader's own version", async () => {
     open("/country/PT?change");
     await userEvent.type(await screen.findByLabelText(/The median you know/), "958.80");
     await userEvent.click(screen.getByRole("link", { name: "Send it to us" }));
     expect(address()).toBe(PAGE);
     expect(await screen.findByText("€958.80 a month before tax, paid 14 times a year, for 2025")).toBeTruthy();
   });
-  it("is by the sources for everyone, and never on the map", async () => {
+  it("is beside a version that came with a link as well, because its maker may have closed the tab", async () => {
     open("/country/PT?my=PT_958.8_14_gross_2025");
     await screen.findByText(/This is a reader’s version/);
-    expect(screen.queryByRole("link", { name: "Send it to us" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Does this look wrong?" }).getAttribute("href")).toBe(PAGE);
+    expect(screen.getByRole("link", { name: "Send it to us" }).getAttribute("href")).toBe(PAGE);
+    expect(screen.queryByText("Does this look wrong?")).toBeNull();
   });
   it.each(["/", "/?pick=PT", "/?list", "/?my=PT_958.8_14_gross_2025"])("is not on the map at %s", async (page) => {
     open(page);
@@ -72,7 +72,7 @@ describe("the form", () => {
     open(PAGE);
     await userEvent.type(await how(), "My union says so");
     await userEvent.click(screen.getByRole("link", { name: "Back to Portugal" }));
-    await userEvent.click(await screen.findByRole("link", { name: "Does this look wrong?" }));
+    await userEvent.click(await screen.findByRole("link", { name: "Send it to us" }));
     expect((await how()).value).toBe("My union says so");
   });
   it("says when a country isn't on the map, and when the figures don't load", async () => {

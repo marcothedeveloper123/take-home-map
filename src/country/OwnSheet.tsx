@@ -15,7 +15,7 @@ export function OwnSheet({ area, areas, own, working }: { area: Area; areas: Are
   const { held, draft, result, fresh, set, remove } = own;
   return (
     <div className="sheet">
-      <OwnForm key={fresh} area={area} draft={draft} result={result} set={set} mine={mine || !held} />
+      <OwnForm key={fresh} area={area} draft={draft} result={result} set={set} mine={mine || !held} without={!held && <p>No figure? <Link href={href(`/country/${area.code}/send`)} className="link inline-block py-1">Tell us what looks wrong</Link></p>} />
       <div aria-live="polite">{held && <div className="mt-4"><MoveCard area={area} areas={areas} /></div>}</div>
       {working && <div className="own-sum mt-2"><Sentence parts={sentence(working)} name="" /><Sentence parts={priceSentence(area, working, true)} name="" /></div>}
       {held ? <OwnActions code={area.code} remove={remove} /> : <p className="mt-3">Only you and people with your link will see it. <Link href={href(`/country/${area.code}`)} stay className="link inline-block py-1">Cancel</Link></p>}
