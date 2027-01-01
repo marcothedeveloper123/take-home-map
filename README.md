@@ -2,6 +2,8 @@
 
 A map of typical pay after tax in 35 European countries, adjusted for local prices. The large figure is what a month's pay buys at EU-average prices, and the small one is the pay itself, for a single full-time worker without children in 2025. Tap a country for its figure and the official source behind it. Its payslip shows every step from the published number to the figure on the map, and lets you put in a figure of your own and send someone the map you made.
 
+**[Open the map](https://projects.bottaro.me/take-home/)**
+
 ![A map of Europe coloured by what a month's pay buys at EU-average prices, with each figure printed large on its country and the pay after tax small under it.](docs/map.png)
 
 Stripes mean that two official sources disagree, `~` marks an estimate, and blue is always a reader's own change.

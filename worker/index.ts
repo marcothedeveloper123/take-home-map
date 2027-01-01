@@ -18,6 +18,9 @@ export interface Env {
 
 const { areas } = file as unknown as AreaFile;
 
+/** Where the site lives, as in wrangler.jsonc. */
+export const HOME = "/take-home";
+
 const answer = (status: number, headers: Record<string, string> = {}) =>
   new Response(null, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...headers } });
 
@@ -29,19 +32,21 @@ async function tooMany(request: Request, env: Env): Promise<boolean> {
 
 async function receive(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  if (!url.pathname.endsWith(ENDPOINT)) return answer(404);
+  // The address alone, until a page lists the projects. A 302, because a browser would remember a 301.
+  if (url.pathname === "/") return answer(302, { Location: `${HOME}/` });
+  if (url.pathname !== HOME + ENDPOINT) return answer(404);
   if (request.method !== "POST") return answer(405, { Allow: "POST" });
   if (request.headers.get("Origin") !== url.origin) return answer(403);
   if (await tooMany(request, env)) return answer(429, { "Retry-After": "60" });
   const checked = checkLetter(await readBody(request), areas);
   if ("problems" in checked) return answer(400);
-  await store(env.LETTERS, toRow(checked, url.origin + url.pathname.slice(0, -ENDPOINT.length)));
+  await store(env.LETTERS, toRow(checked, url.origin + HOME));
   return answer(204);
 }
 
 /**
  * The only code of ours that runs on the server. It adds what the form sends to a database that only we can
- * read. It writes nothing to a log, never opens a link in the text and has no address that gives a letter back. Every other address is a file, which Cloudflare sends without it.
+ * read. It writes nothing to a log, never opens a link in the text and has no address that gives a letter back. It also leads from the bare host to the map. Cloudflare sends the site's files without it.
  */
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {

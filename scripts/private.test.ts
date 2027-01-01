@@ -20,7 +20,7 @@ const SELF = "scripts/private.test.ts";
 const PUBLIC = [
   { text: "Marco Bottaro", files: ["LICENSE", "LICENSE-CONTENT.md", "src/about/PrivacyPage.tsx"] },
   { text: "apps@bottaro.me", files: ["CODE_OF_CONDUCT.md", "SECURITY.md", "src/lib/contact.ts"] },
-  { text: "projects.bottaro.me", files: ["docs/hosting.md"] },
+  { text: "projects.bottaro.me", files: ["README.md", "docs/hosting.md", "package.json", "scripts/hosting.test.ts", "wrangler.jsonc"] },
 ];
 
 /** Staged text files that hold any of these patterns. */

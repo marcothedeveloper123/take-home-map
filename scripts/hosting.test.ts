@@ -7,9 +7,10 @@ const config = JSON.parse(read("wrangler.jsonc").replaceAll(/^\s*\/\/.*$/gm, "")
 const rules = [...read("public/_headers").matchAll(/^(\S+)\n((?: {2}.+\n?)+)/gm)].map((m) => ({ path: m[1]!, lines: m[2]! })).filter((r) => r.path !== "#");
 
 describe("the hosting setup", () => {
-  it("can't put the site online by itself", () => {
-    expect(config).toMatchObject({ workers_dev: false, preview_urls: false });
-    for (const key of ["route", "routes", "account_id", "zone_id", "env", "vars"]) expect(config, key).not.toHaveProperty(key);
+  it("has one address, and names no account", () => {
+    expect(config).toMatchObject({ workers_dev: false, preview_urls: false, routes: [{ pattern: "projects.bottaro.me", custom_domain: true }] });
+    expect(config.routes).toHaveLength(1);
+    for (const key of ["route", "account_id", "zone_id", "env", "vars"]) expect(config, key).not.toHaveProperty(key);
   });
   it("runs our code for the form's address alone, with one database in the EU and no other service", () => {
     expect(config.assets.run_worker_first).toEqual([`${config.assets.base_path}${ENDPOINT}`]);

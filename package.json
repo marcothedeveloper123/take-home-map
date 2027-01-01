@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "A map of what a month's typical pay buys across Europe, with the official source of every figure",
   "license": "MIT AND CC-BY-4.0",
-  "homepage": "https://github.com/marcothedeveloper123/take-home-map#readme",
+  "homepage": "https://projects.bottaro.me/take-home/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/marcothedeveloper123/take-home-map.git"
