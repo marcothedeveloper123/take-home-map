@@ -1,0 +1,9 @@
+private/
+CLAUDE.local.md
+node_modules/
+dist/
+dist-hosted/
+.wrangler/
+*.log
+.DS_Store
+__pycache__/

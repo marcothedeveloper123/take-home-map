@@ -1,0 +1,20 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "State Statistical Office, structure of earnings 2025"
+  },
+  "intro": "The statistics office publishes this yearly median for full-time staff.",
+  "notes": [
+    "It leaves out firms with fewer than 10 staff.",
+    "Tax is the gap between average pay before and after tax in August 2025, as the state news agency reported it."
+  ],
+  "also": [
+    {
+      "title": "MIA, average pay in August 2025",
+      "url": "https://mia.mk/en/story/average-monthly-net-wage-at-mden-45310-in-august-statistics"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Croatian Bureau of Statistics, monthly pay in 2025"
+  },
+  "intro": "The statistics office publishes a median after tax every month. This is the average of ten months of 2025.",
+  "notes": [
+    "July and September are missing from our average.",
+    "The office doesn’t say whether part-time staff are counted."
+  ],
+  "also": []
+}

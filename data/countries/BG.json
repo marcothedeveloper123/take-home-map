@@ -1,0 +1,19 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "This is an estimate. The statistics office publishes only averages for 2025, so we raised a 2022 survey figure.",
+  "notes": [
+    "The office’s own 2022 median for full-time staff, BGN 1,264 a month, would give only about €680. It counts small firms but leaves out irregular bonuses."
+  ],
+  "also": [
+    {
+      "title": "National Statistical Institute, earnings in 2022",
+      "url": "https://www.nsi.bg/file/32540/Strzapl2022.pdf"
+    }
+  ]
+}

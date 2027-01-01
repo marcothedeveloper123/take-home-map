@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistics Norway, table 11418"
+  },
+  "intro": "The statistics office publishes this median for full-time staff across the economy.",
+  "notes": [
+    "Bonuses are included and overtime is left out.",
+    "With part-time pay counted as if the person worked full-time, the median is NOK 55,800 a month before tax."
+  ],
+  "also": []
+}

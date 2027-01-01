@@ -1,0 +1,1997 @@
+{
+ "year": 2025,
+ "areas": [
+  {
+   "code": "AL",
+   "name": "Albania",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 71.7,
+   "estimate": false,
+   "intro": "The statistics office publishes this median every quarter. We use the average of the four quarters of 2025.",
+   "notes": [
+    "The office doesn’t say how it counts part-time staff.",
+    "Tax follows the 2025 bands as tax advisers describe them, because Eurostat and the OECD have no rate for Albania."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "INSTAT, wage series by quarter",
+     "url": "https://www.instat.gov.al/media/nnmcdq1f/paga-tatime-trm3_2023_trm3_2026.xlsx",
+     "year": 2025,
+     "yearLabel": "2025, four quarters",
+     "coverage": "All employees declared to the tax office. Bonuses included.",
+     "amount": 63864.25,
+     "payments": 12,
+     "growth": 1,
+     "currency": "ALL",
+     "rate": 97.82,
+     "kept": 0.819,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.819,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2025": 1
+   }
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 112.8,
+   "estimate": false,
+   "intro": "The statistics office publishes this figure after tax.",
+   "notes": [
+    "The 13th and 14th salaries are spread over the 12 months.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+   ],
+   "also": [
+    {
+     "title": "Statistics Austria, net yearly income of full-time staff",
+     "url": "https://www.statistik.at/fileadmin/pages/333/7_nettojahreseinkommen_der_ganzjaehrig_vollzeitbeschaeftigten_2025_074885.ods"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Austria, monthly income 2025",
+     "url": "https://www.statistik.at/fileadmin/pages/336/336_Monatseinkommen_2025.ods",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Full-time employees, whole economy. The 13th and 14th salaries are spread over 12 months.",
+     "amount": 3203,
+     "payments": 12,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 1,
+     "basis": "net"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=AT",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 45466,
+     "payments": 1,
+     "growth": 1.1977,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.698,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.698,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1977,
+    "2023": 1.1142,
+    "2024": 1.0352,
+    "2025": 1
+   }
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 116,
+   "estimate": true,
+   "intro": "This is an estimate. The newest full-time median is from October 2022, so we raised it to 2025.",
+   "notes": [
+    "We count 13.92 payments a year: 12 months, a 13th month and holiday pay worth 92% of a month. The published figure leaves the last two out.",
+    "The figure leaves out public administration, education and health, and firms with fewer than 10 staff."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statbel, overview of Belgian wages, 2022",
+     "url": "https://statbel.fgov.be/en/themes/work-training/wages-and-labourcost/overview-belgian-wages-and-salaries",
+     "year": 2022,
+     "yearLabel": "October 2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration, education or health. The 13th month and double holiday pay are left out.",
+     "amount": 3728,
+     "payments": 13.92,
+     "growth": 1.1593,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.61,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=BE",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 50994,
+     "payments": 1,
+     "growth": 1.1593,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.613,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.61,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1593,
+    "2023": 1.0745,
+    "2024": 1.0401,
+    "2025": 1
+   }
+  },
+  {
+   "code": "BA",
+   "name": "Bosnia and Herzegovina",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 60.4,
+   "estimate": true,
+   "intro": "This is an estimate. The only official median is from 2022, so we raised it to 2025.",
+   "notes": [
+    "We raised it by the growth in average take-home pay, from KM 1,122 to KM 1,570 a month.",
+    "Eurostat’s monthly figure for the same year would give about €710."
+   ],
+   "also": [
+    {
+     "title": "Agency for Statistics, average pay in 2025",
+     "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2026/LAB_04_2025_H2_1_BS.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Agency for Statistics, earnings survey 2022",
+     "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2024/LAB_09_2022_Y1_2_BS.pdf",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Employees of organisations with 10 or more staff, without agriculture. Part-time pay is counted as if the person worked full-time.",
+     "amount": 20622,
+     "payments": 1,
+     "growth": 1.3993,
+     "currency": "BAM",
+     "rate": 1.95583,
+     "kept": 0.644,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.644,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.3993,
+    "2025": 1
+   }
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 63.2,
+   "estimate": true,
+   "intro": "This is an estimate. The statistics office publishes only averages for 2025, so we raised a 2022 survey figure.",
+   "notes": [
+    "The office’s own 2022 median for full-time staff, BGN 1,264 a month, would give only about €680. It counts small firms but leaves out irregular bonuses."
+   ],
+   "also": [
+    {
+     "title": "National Statistical Institute, earnings in 2022",
+     "url": "https://www.nsi.bg/file/32540/Strzapl2022.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=BG",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 9530,
+     "payments": 1,
+     "growth": 1.3637,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.776,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.776,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.3637,
+    "2023": 1.1998,
+    "2024": 1.0529,
+    "2025": 1
+   }
+  },
+  {
+   "code": "HR",
+   "name": "Croatia",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 77.4,
+   "estimate": false,
+   "intro": "The statistics office publishes a median after tax every month. This is the average of ten months of 2025.",
+   "notes": [
+    "July and September are missing from our average.",
+    "The office doesn’t say whether part-time staff are counted."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Croatian Bureau of Statistics, monthly pay in 2025",
+     "url": "https://podaci.dzs.hr/media/cbebbohp/rad-2025-1-1_12-prosje%C4%8Dne-mjese%C4%8Dne-neto-i-bruto-pla%C4%87e-zaposlenih-u-2025.pdf",
+     "year": 2025,
+     "yearLabel": "2025, ten months",
+     "coverage": "Employees of organisations, whole economy.",
+     "amount": 1234.6,
+     "payments": 12,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 1,
+     "basis": "net"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=HR",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 14093,
+     "payments": 1,
+     "growth": 1.3755,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.704,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.704,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.3755,
+    "2023": 1.2134,
+    "2024": 1.0918,
+    "2025": 1
+   }
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 90,
+   "estimate": false,
+   "intro": "The survey counts full-time staff only. The statistics office counts everyone with regular work.",
+   "notes": [
+    "The statistics office’s median includes part-time staff, which pulls it down.",
+    "The office says its figure includes 13th and 14th salaries but not how it spreads them. We count 12 payments a year.",
+    "Tax on the lower figure is smaller because the pay is lower. We worked it out from the 2025 rules: 8.8% social insurance, 2.65% health contribution, and no income tax on the first €19,500 a year."
+   ],
+   "also": [
+    {
+     "title": "PwC, Cyprus income tax bands",
+     "url": "https://taxsummaries.pwc.com/cyprus/individual/taxes-on-personal-income"
+    },
+    {
+     "title": "PwC, Cyprus employee contributions",
+     "url": "https://taxsummaries.pwc.com/cyprus/individual/other-taxes"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=CY",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 22853,
+     "payments": 1,
+     "growth": 1.2208,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.848,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "CYSTAT, earnings of employees 2025",
+     "url": "https://library.cystat.gov.cy/NEW/Earnings-2025-EN-191026.pdf",
+     "year": 2025,
+     "yearLabel": "2025, final",
+     "coverage": "All employees with regular work, including part-time. Bonuses and extra salaries included.",
+     "amount": 1953,
+     "payments": 12,
+     "growth": 1,
+     "rate": 1,
+     "currency": "EUR",
+     "kept": 0.875,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.848,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.2208,
+    "2023": 1.1068,
+    "2024": 1.0499,
+    "2025": 1
+   }
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 89.8,
+   "estimate": false,
+   "intro": "The statistics office publishes this median for the whole year.",
+   "notes": [
+    "This is pay for full-time jobs, with bonuses and extra salaries.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Czech Statistical Office, pay structure 2025",
+     "url": "https://csu.gov.cz/statistika/struktura-mezd-zamestnancu",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Full-time jobs, whole economy. Bonuses and extra salaries included. The office leaves out jobs of under 30 hours a week.",
+     "amount": 44337,
+     "payments": 12,
+     "growth": 1,
+     "currency": "CZK",
+     "rate": 24.688,
+     "kept": 0.794,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=CZ",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 19121,
+     "payments": 1,
+     "growth": 1.2052,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.789,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.794,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.2112,
+    "2023": 1.122,
+    "2024": 1.0606,
+    "2025": 1
+   }
+  },
+  {
+   "code": "DK",
+   "name": "Denmark",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 141.8,
+   "estimate": false,
+   "intro": "The statistics office publishes DKK 48,700 a month with pension contributions. We took those off first.",
+   "notes": [
+    "Pension contributions were 12.4% of pay in the office’s 2022 breakdown, the newest we found. That leaves about DKK 42,675.",
+    "Overtime is left out. Part-time pay is counted as if everyone worked full-time, which is 37 hours a week in Denmark.",
+    "The link opens an archived copy, because the office’s own page didn’t answer when we checked."
+   ],
+   "also": [
+    {
+     "title": "Statistics Denmark, how it counts a full-time month (archived)",
+     "url": "https://web.archive.org/web/2024/https://www.dst.dk/en/Statistik/dokumentation/documentationofstatistics/structure-of-earnings/statistical-presentation"
+    },
+    {
+     "title": "Statistics Denmark, pay breakdown (archived)",
+     "url": "https://web.archive.org/web/20240527100428/https://www.dst.dk/da/Statistik/emner/arbejde-og-indkomst/indkomst-og-loen/loen"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Denmark, pay structure 2025",
+     "amountNote": "without pension",
+     "url": "https://web.archive.org/web/20261106155619/https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=54629",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "All employees except trainees and under-18s. Part-time pay is counted as if everyone worked full-time, which is 37 hours a week in Denmark. Bonuses and pension contributions included, overtime left out.",
+     "amount": 42675,
+     "payments": 12,
+     "growth": 1,
+     "currency": "DKK",
+     "rate": 7.4634,
+     "kept": 0.644,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=DK",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 63808,
+     "payments": 1,
+     "growth": 1.1271,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.634,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.644,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1307,
+    "2023": 1.0795,
+    "2024": 1.0227,
+    "2025": 1
+   }
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 98.6,
+   "estimate": false,
+   "intro": "The statistics office counts all employees. Eurostat counts full-time staff only.",
+   "notes": [
+    "The statistics office counts all employees and doesn’t separate full-time. Part-time staff may pull its figure down.",
+    "Eurostat counts full-time staff only, and leaves out firms with fewer than 10 staff."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Estonia, table PA103",
+     "url": "https://andmed.stat.ee/en/stat/PA103",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "All employees, whole economy. Bonuses included.",
+     "amount": 1724,
+     "payments": 12,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.804,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=EE",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 19354,
+     "payments": 1,
+     "growth": 1.2187,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.779,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.804,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.2187,
+    "2023": 1.1183,
+    "2024": 1.0537,
+    "2025": 1
+   }
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 120.1,
+   "estimate": false,
+   "intro": "The statistics office publishes this median for full-time staff.",
+   "notes": [
+    "The office leaves out the holiday bonus and performance bonuses, so real take-home pay is somewhat higher.",
+    "The 2025 figure is preliminary."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Finland, structure of earnings 2025",
+     "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__pra/15au.px/",
+     "year": 2025,
+     "yearLabel": "2025, preliminary",
+     "coverage": "Full-time employees, whole economy. Holiday bonus and performance bonuses are left out.",
+     "amount": 3739,
+     "payments": 12,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.733,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=FI",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 44613,
+     "payments": 1,
+     "growth": 1.0931,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.716,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.733,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.0931,
+    "2023": 1.0559,
+    "2024": 1.0328,
+    "2025": 1
+   }
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 111.8,
+   "estimate": false,
+   "intro": "This figure covers the private sector only. Public-sector pay is higher, so a figure for everyone would be somewhat above it.",
+   "notes": [
+    "Insee’s figure already has contributions taken off. We took off income tax for a single person, about €105 a month.",
+    "The public-sector median was €2,450 a month in 2024, before income tax."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Insee, private",
+      "sector"
+     ],
+     "title": "Insee, private-sector pay in 2025",
+     "url": "https://www.insee.fr/fr/statistiques/9087193",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Private sector only. Part-time pay is counted as if the person worked full-time. Bonuses included.",
+     "amount": 2238,
+     "payments": 12,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.953,
+     "basis": "partly"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=FR",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 33809,
+     "payments": 1,
+     "growth": 1.0935,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.746,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.746,
+    "partly": 0.953,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.0935,
+    "2023": 1.0419,
+    "2024": 1.0177,
+    "2025": 1
+   }
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 106.9,
+   "estimate": false,
+   "intro": "The statistics office publishes this yearly median for full-time staff.",
+   "notes": [
+    "Bonuses, holiday pay and Christmas pay are included.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Destatis, press release 113 of 2026",
+     "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_113_621.html",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Full-time employees. Bonuses, holiday pay and Christmas pay included.",
+     "amount": 54066,
+     "payments": 1,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.638,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=DE",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 46721,
+     "payments": 1,
+     "growth": 1.1805,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.636,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.638,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1805,
+    "2023": 1.104,
+    "2024": 1.0439,
+    "2025": 1
+   }
+  },
+  {
+   "code": "EL",
+   "name": "Greece",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 84.8,
+   "estimate": false,
+   "intro": "The ministry’s register counts the private sector only. Eurostat leaves out small firms.",
+   "notes": [
+    "The ministry’s register covers full-time staff in the private sector. Its report doesn’t say how many payments a year the median assumes. We count 14, which is our assumption.",
+    "Eurostat leaves out firms with fewer than 10 staff, where pay is often lower."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Employment",
+      "register"
+     ],
+     "title": "Labour ministry, minimum wage report 2026",
+     "url": "https://ypergasias.gov.gr/wp-content/uploads/2026/03/%CE%9A%CE%95%CE%A0%CE%95-%CE%A0%CE%9F%CE%A1%CE%99%CE%A3%CE%9C%CE%91-Report_MW_2026.pdf",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Full-time staff in the private sector, from the labour ministry's employment register.",
+     "amount": 1221.32,
+     "payments": 14,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.793,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=EL",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 20495,
+     "payments": 1,
+     "growth": 1.1367,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.757,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.793,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1367,
+    "2023": 1.0971,
+    "2024": 1.0425,
+    "2025": 1
+   }
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 78.5,
+   "estimate": false,
+   "intro": "The statistics office publishes this median for the full year.",
+   "notes": [
+    "It counts full-time staff of all employers.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Hungarian Central Statistical Office, full-time earnings",
+     "url": "https://www.ksh.hu/stadat_files/mun/en/mun0143.html",
+     "year": 2025,
+     "yearLabel": "2025, full year",
+     "coverage": "Full-time employees of all employers.",
+     "amount": 565238,
+     "payments": 12,
+     "growth": 1,
+     "currency": "HUF",
+     "rate": 397.77,
+     "kept": 0.665,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=HU",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 13366,
+     "payments": 1,
+     "growth": 1.3925,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.665,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.665,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.4155,
+    "2023": 1.2266,
+    "2024": 1.0876,
+    "2025": 1
+   }
+  },
+  {
+   "code": "IS",
+   "name": "Iceland",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 169,
+   "estimate": false,
+   "intro": "The statistics office publishes this median for full-time staff, with overtime.",
+   "notes": [
+    "The tax rate may leave out compulsory pension contributions, so real take-home pay could be lower."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Iceland, table VIN02004",
+     "url": "https://px.hagstofa.is/pxen/pxweb/en/Samfelag/Samfelag__launogtekjur__1_laun__1_laun/VIN02004.px/",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Full-time employees, total earnings with overtime.",
+     "amount": 948000,
+     "payments": 12,
+     "growth": 1,
+     "currency": "ISK",
+     "rate": 144.66,
+     "kept": 0.74,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.74,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2025": 1
+   }
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 137.9,
+   "estimate": true,
+   "intro": "This is an estimate. The newest full-time median is from 2022, so we raised a survey figure to 2025.",
+   "notes": [
+    "The statistics office’s 2025 median is €46,305 a year before tax, but it includes part-time staff."
+   ],
+   "also": [
+    {
+     "title": "Central Statistics Office, earnings in 2025",
+     "url": "https://www.cso.ie/en/releasesandpublications/ep/p-eaads/earningsanalysisusingadministrativedatasources2025/annualearnings/"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=IE",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 45188,
+     "payments": 1,
+     "growth": 1.1584,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.785,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.785,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1584,
+    "2023": 1.1112,
+    "2024": 1.0501,
+    "2025": 1
+   }
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 98,
+   "estimate": true,
+   "intro": "This is an estimate. Italy’s statistics office publishes only an hourly median, so we raised a 2022 survey figure to 2025.",
+   "notes": [
+    "The hourly median was €13.35 before tax in October 2022."
+   ],
+   "also": [
+    {
+     "title": "Istat, structure of earnings 2022",
+     "url": "https://www.istat.it/wp-content/uploads/2025/01/REPORT_STRUTTURA_RETRIBUZIONI_2022.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=IT",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 31811,
+     "payments": 1,
+     "growth": 1.0742,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.733,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.733,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.0742,
+    "2023": 1.0486,
+    "2024": 1.0248,
+    "2025": 1
+   }
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 83.5,
+   "estimate": false,
+   "intro": "The statistics office publishes this figure after tax.",
+   "notes": [
+    "The statistics office counts the whole economy, and part-time pay as if the person worked full-time. Eurostat leaves out firms with fewer than 10 staff."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Central Statistical Bureau, pay in the 4th quarter of 2025",
+     "url": "https://stat.gov.lv/en/statistics-themes/labour-market/wages-and-salaries/press-releases/26599-wages-and-salaries-4th",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Whole economy. Part-time pay is counted as if the person worked full-time.",
+     "amount": 1117,
+     "payments": 12,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 1,
+     "basis": "net"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=LV",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 14708,
+     "payments": 1,
+     "growth": 1.1825,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.757,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.757,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1825,
+    "2023": 1.1228,
+    "2024": 1.0574,
+    "2025": 1
+   }
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 83.5,
+   "estimate": true,
+   "intro": "This is an estimate. The newest full-time median we could open is from 2022, so we raised a survey figure to 2025.",
+   "notes": [
+    "The social insurance agency’s median for late 2025 is €1,232 after tax. It doesn’t say whether part-time staff are counted, and we read it in a news article because we couldn’t open the agency’s site."
+   ],
+   "also": [
+    {
+     "title": "LRT, report on the agency’s figure",
+     "url": "https://www.lrt.lt/en/news-in-english/19/2849256/average-monthly-wage-in-lithuania-rises-to-eur1-514-sodra"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=LT",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 18699,
+     "payments": 1,
+     "growth": 1.3225,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.629,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.629,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.3225,
+    "2023": 1.1812,
+    "2024": 1.0972,
+    "2025": 1
+   }
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 133.7,
+   "estimate": true,
+   "intro": "This is an estimate. The survey runs every four years, so we raised the 2022 figure to 2025.",
+   "notes": [
+    "It counts firms with 10 or more staff, with pay counted as if everyone worked full-time for the whole year."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "STATEC, Regards 09/24",
+     "url": "https://statistiques.public.lu/dam-assets/catalogue-publications/regards/2024/regards-09-24.pdf",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Firms with 10 or more employees. Pay is counted as if everyone worked full-time for the whole year. Bonuses included.",
+     "amount": 58126,
+     "payments": 1,
+     "growth": 1.1491,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.713,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=LU",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 54446,
+     "payments": 1,
+     "growth": 1.1491,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.733,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.713,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1491,
+    "2023": 1.0669,
+    "2024": 1.0442,
+    "2025": 1
+   }
+  },
+  {
+   "code": "MT",
+   "name": "Malta",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 92.9,
+   "estimate": true,
+   "intro": "This is an estimate. The newest full-time median is from 2022, so we raised a survey figure to 2025.",
+   "notes": [
+    "A parliamentary answer gives a 2024 median of €20,800 a year before tax. It is basic pay without bonuses, and seems to include part-time staff."
+   ],
+   "also": [
+    {
+     "title": "Parliament of Malta, question 32824",
+     "url": "https://parlament.mt/api/v1/legacy-files/media/136697/pq32824.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=MT",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 26876,
+     "payments": 1,
+     "growth": 1.1546,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.773,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.773,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1546,
+    "2023": 1.1231,
+    "2024": 1.038,
+    "2025": 1
+   }
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 116.2,
+   "estimate": true,
+   "intro": "This is an estimate. The Dutch statistics office publishes only an hourly median, so we raised a 2022 survey figure to 2025.",
+   "notes": [
+    "The hourly median is €26.90 before tax for 2025.",
+    "We raised the figure by the growth in the average wage that Eurostat uses for tax comparisons."
+   ],
+   "also": [
+    {
+     "title": "Statistics Netherlands, hourly pay",
+     "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86355NED/table"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=NL",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 50106,
+     "payments": 1,
+     "growth": 1.0296,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.711,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.711,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.0296,
+    "2025": 1
+   }
+  },
+  {
+   "code": "MK",
+   "name": "North Macedonia",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 55.9,
+   "estimate": false,
+   "intro": "The statistics office publishes this yearly median for full-time staff.",
+   "notes": [
+    "It leaves out firms with fewer than 10 staff.",
+    "Tax is the gap between average pay before and after tax in August 2025, as the state news agency reported it."
+   ],
+   "also": [
+    {
+     "title": "MIA, average pay in August 2025",
+     "url": "https://mia.mk/en/story/average-monthly-net-wage-at-mden-45310-in-august-statistics"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "State Statistical Office, structure of earnings 2025",
+     "url": "https://makstat.stat.gov.mk/PXWeb/pxweb/en/MakStat/MakStat__PazarNaTrud__StrukturaNaZarabotuvacki/475_PazTrud_Mk_asz9_ml.px/",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Full-time staff in firms with 10 or more employees.",
+     "amount": 696223,
+     "payments": 1,
+     "growth": 1,
+     "currency": "MKD",
+     "rate": 61.589,
+     "kept": 0.665,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.665,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2025": 1
+   }
+  },
+  {
+   "code": "NO",
+   "name": "Norway",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 137.2,
+   "estimate": false,
+   "intro": "The statistics office publishes this median for full-time staff across the economy.",
+   "notes": [
+    "Bonuses are included and overtime is left out.",
+    "With part-time pay counted as if the person worked full-time, the median is NOK 55,800 a month before tax."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Norway, table 11418",
+     "url": "https://www.ssb.no/en/statbank/table/11418",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Full-time employees, whole economy. Bonuses included, overtime left out.",
+     "amount": 57970,
+     "payments": 12,
+     "growth": 1,
+     "currency": "NOK",
+     "rate": 11.7173,
+     "kept": 0.737,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.737,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2025": 1
+   }
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 74.5,
+   "estimate": false,
+   "intro": "The statistics office publishes a median every month. This is the average of ten months of 2025.",
+   "notes": [
+    "February and September are missing from our average. The link opens the release for December.",
+    "The office says elsewhere that it counts part-time pay as if the person worked full-time.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Poland, pay distribution 2025",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/rozklad-wynagrodzen-w-gospodarce-narodowej-w-grudniu-2025-r-,32,24.html",
+     "year": 2025,
+     "yearLabel": "2025, ten months",
+     "coverage": "All employers. The office says elsewhere that it counts part-time pay as if the person worked full-time.",
+     "amount": 7264.49,
+     "payments": 12,
+     "growth": 1,
+     "currency": "PLN",
+     "rate": 4.2397,
+     "kept": 0.727,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=PL",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 14242,
+     "payments": 1,
+     "growth": 1.5401,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.724,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.727,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.3934,
+    "2023": 1.2217,
+    "2024": 1.0831,
+    "2025": 1
+   }
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 85.9,
+   "estimate": false,
+   "intro": "Employer records seem to leave out holiday and Christmas pay. Eurostat includes it, but leaves out small firms.",
+   "notes": [
+    "Employer records seem to leave out holiday and Christmas pay, so we count 14 payments a year. They probably leave out most of public administration.",
+    "Eurostat includes those payments but leaves out firms with fewer than 10 staff.",
+    "Madeira’s statistics office gives the national figure. We couldn’t open Statistics Portugal’s own table."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Employer",
+      "records"
+     ],
+     "title": "Employer records for 2024, Madeira statistics office",
+     "url": "https://estatistica.madeira.gov.pt/download-now/social/merctrab-pt/2015-11-19-16-43-36/mercado-trabalho-quadros-pessoal-em-foco/send/758-mercado-de-trabalho-quadros-de-pessoal-em-foco/20008-em-foco-2024.html",
+     "year": 2024,
+     "yearLabel": "2024",
+     "coverage": "Full-time staff with full pay, from employer records. Public administration is probably mostly left out.",
+     "amount": 1186.55,
+     "payments": 14,
+     "growth": 1.0488,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.785,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=PT",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 16749,
+     "payments": 1,
+     "growth": 1.24,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.768,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.785,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.24,
+    "2023": 1.1302,
+    "2024": 1.0488,
+    "2025": 1
+   }
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 65.8,
+   "estimate": true,
+   "intro": "This is an estimate. The statistics office’s regular releases give averages, so we raised a 2022 survey figure to 2025.",
+   "notes": [
+    "We found no official median newer than 2022."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=RO",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 12688,
+     "payments": 1,
+     "growth": 1.382,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.585,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.585,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.382,
+    "2023": 1.1506,
+    "2024": 1.0733,
+    "2025": 1
+   }
+  },
+  {
+   "code": "RS",
+   "name": "Serbia",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 69,
+   "estimate": false,
+   "intro": "The statistics office publishes a median after tax every month. This is the average of all twelve months of 2025.",
+   "notes": [
+    "It counts all employees in tax returns, with bonuses. The office doesn’t say whether part-time staff are counted.",
+    "We have no tax rate for Serbia, so your version has to be an after-tax figure."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistical Office, open data",
+     "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/2403040107IND01/2/json",
+     "year": 2025,
+     "yearLabel": "2025, twelve months",
+     "coverage": "All employees, from tax returns. Bonuses included.",
+     "amount": 84623.42,
+     "payments": 12,
+     "growth": 1,
+     "currency": "RSD",
+     "rate": 117.2026,
+     "kept": 1,
+     "basis": "net"
+    }
+   ],
+   "readerKept": {
+    "net": 1
+   },
+   "readerGrowth": {
+    "2025": 1
+   }
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 85.2,
+   "estimate": true,
+   "intro": "This is an estimate. The newest full-time median we could open is from 2022, so we raised a survey figure to 2025.",
+   "notes": [
+    "A research company, Trexima, gives €1,571 a month before tax for early 2026, but doesn’t say whom it counts. We couldn’t open the statistics office’s 2025 median."
+   ],
+   "also": [
+    {
+     "title": "Trexima, average wages",
+     "url": "https://www.trexima.sk/en/services/average-wages/"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=SK",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 16288,
+     "payments": 1,
+     "growth": 1.2545,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.755,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.755,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.2545,
+    "2023": 1.1384,
+    "2024": 1.0677,
+    "2025": 1
+   }
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 90.2,
+   "estimate": false,
+   "intro": "The statistics office counts October pay only. Eurostat includes yearly payments, such as the holiday allowance.",
+   "notes": [
+    "The statistics office counts October pay only, so yearly payments such as the holiday allowance may be missing.",
+    "Eurostat includes those payments but leaves out firms with fewer than 10 staff."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistical Office, table 0711372S",
+     "url": "https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/0711372S.px/",
+     "year": 2025,
+     "yearLabel": "October 2025",
+     "coverage": "Whole economy, October pay only. The office's 2023 method note limits it to staff who worked full-time all year, but the 2025 release does not repeat this.",
+     "amount": 1379.49,
+     "payments": 12,
+     "growth": 1,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 1,
+     "basis": "net"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=SI",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 25802,
+     "payments": 1,
+     "growth": 1.2421,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.634,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.634,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.2421,
+    "2023": 1.1349,
+    "2024": 1.07,
+    "2025": 1
+   }
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 89,
+   "estimate": true,
+   "intro": "This is an estimate. The newest full-time median is from 2022, so we raised it to 2025.",
+   "notes": [
+    "A newer median, €24,497 a year before tax for 2024, includes part-time staff.",
+    "The figure leaves out agriculture."
+   ],
+   "also": [
+    {
+     "title": "INE, pay survey 2024",
+     "url": "https://www.ine.es/dyngs/Prensa/EAES2024.htm"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "INE, pay structure survey 2022",
+     "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=36848",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time employees, without agriculture. Bonuses included.",
+     "amount": 25687.05,
+     "payments": 1,
+     "growth": 1.1402,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.779,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=ES",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 27440,
+     "payments": 1,
+     "growth": 1.1402,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.771,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.779,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1402,
+    "2023": 1.0875,
+    "2024": 1.0483,
+    "2025": 1
+   }
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "level": "country",
+   "parent": null,
+   "eu": true,
+   "prices": 122.4,
+   "estimate": false,
+   "intro": "The statistics office publishes this median for the whole economy.",
+   "notes": [
+    "Part-time pay is counted as if the person worked full-time. We couldn’t confirm whether bonuses are included.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Statistics Sweden, pay by sector 2025",
+     "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__AM__AM0110__AM0110A/LoneSpridSektYrk4AN/",
+     "year": 2025,
+     "yearLabel": "2025",
+     "coverage": "Whole economy. Part-time pay is counted as if the person worked full-time.",
+     "amount": 38300,
+     "payments": 12,
+     "growth": 1,
+     "currency": "SEK",
+     "rate": 11.0663,
+     "kept": 0.789,
+     "basis": "gross"
+    },
+    {
+     "label": [
+      "Eurostat",
+      "survey"
+     ],
+     "title": "Eurostat Structure of Earnings Survey, 2022",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_annual/default/table?lang=en",
+     "dataUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses_annual?time=2022&sex=T&worktime=FT&age=TOTAL&isco08=TOTAL&indic_se=MED_E_EUR&geo=SE",
+     "year": 2022,
+     "yearLabel": "2022",
+     "coverage": "Full-time staff in firms with 10 or more employees, without public administration. Bonuses and extra salaries included.",
+     "amount": 41056,
+     "payments": 1,
+     "growth": 1.0686,
+     "currency": "EUR",
+     "rate": 1,
+     "kept": 0.784,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.789,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2022": 1.1125,
+    "2023": 1.0745,
+    "2024": 1.0359,
+    "2025": 1
+   }
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 174.8,
+   "estimate": false,
+   "intro": "The statistics office publishes this median for the whole economy. It is for 2024, and we haven’t raised it to 2025.",
+   "notes": [
+    "A twelfth of the 13th salary and bonuses is already included.",
+    "The tax rate leaves out workplace pension contributions, so real take-home pay is lower."
+   ],
+   "also": [],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "Federal Statistical Office, earnings survey 2024",
+     "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195847/master",
+     "year": 2024,
+     "yearLabel": "2024",
+     "coverage": "Whole economy. Part-time pay is counted as if the person worked full-time. A twelfth of the 13th salary and bonuses is included.",
+     "amount": 7024,
+     "payments": 12,
+     "growth": 1,
+     "currency": "CHF",
+     "rate": 0.937,
+     "kept": 0.835,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.835,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2025": 1
+   }
+  },
+  {
+   "code": "UK",
+   "name": "United Kingdom",
+   "level": "country",
+   "parent": null,
+   "eu": false,
+   "prices": 125.4,
+   "estimate": false,
+   "intro": "The statistics office publishes this yearly median for full-time staff.",
+   "notes": [
+    "It counts people in the same job for at least a year.",
+    "The figure for the year to April 2026 is £40,911 before tax. This map describes 2025."
+   ],
+   "also": [
+    {
+     "title": "ONS, annual survey 2026",
+     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2026"
+    }
+   ],
+   "sources": [
+    {
+     "label": [
+      "Statistics",
+      "office"
+     ],
+     "title": "ONS, annual survey of hours and earnings 2025",
+     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025",
+     "year": 2025,
+     "yearLabel": "Year to April 2025",
+     "coverage": "Full-time employees in the same job for at least a year.",
+     "amount": 39039,
+     "payments": 1,
+     "growth": 1,
+     "currency": "GBP",
+     "rate": 0.85679,
+     "kept": 0.81,
+     "basis": "gross"
+    }
+   ],
+   "readerKept": {
+    "gross": 0.81,
+    "net": 1
+   },
+   "readerGrowth": {
+    "2025": 1
+   }
+  }
+ ]
+}

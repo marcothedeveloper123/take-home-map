@@ -1,0 +1,32 @@
+name: Something is broken
+description: Tell us about a part of the site that doesn't work, or can't be read.
+title: "Broken: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything you write here is public. The address of the page holds any figure you typed into the map, so **remove everything from `my=` onwards if that figure is your own pay**, and check your screenshots too.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: The page you were on, and what you tapped or typed.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: A screenshot, if it helps

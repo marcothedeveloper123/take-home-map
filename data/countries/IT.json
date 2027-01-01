@@ -1,0 +1,19 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "This is an estimate. Italy’s statistics office publishes only an hourly median, so we raised a 2022 survey figure to 2025.",
+  "notes": [
+    "The hourly median was €13.35 before tax in October 2022."
+  ],
+  "also": [
+    {
+      "title": "Istat, structure of earnings 2022",
+      "url": "https://www.istat.it/wp-content/uploads/2025/01/REPORT_STRUTTURA_RETRIBUZIONI_2022.pdf"
+    }
+  ]
+}

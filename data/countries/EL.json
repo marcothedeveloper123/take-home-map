@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Employment",
+      "register"
+    ],
+    "title": "Labour ministry, minimum wage report 2026"
+  },
+  "intro": "The ministry’s register counts the private sector only. Eurostat leaves out small firms.",
+  "notes": [
+    "The ministry’s register covers full-time staff in the private sector. Its report doesn’t say how many payments a year the median assumes. We count 14, which is our assumption.",
+    "Eurostat leaves out firms with fewer than 10 staff, where pay is often lower."
+  ],
+  "also": []
+}

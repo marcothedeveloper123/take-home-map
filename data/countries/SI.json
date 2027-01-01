@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistical Office, table 0711372S"
+  },
+  "intro": "The statistics office counts October pay only. Eurostat includes yearly payments, such as the holiday allowance.",
+  "notes": [
+    "The statistics office counts October pay only, so yearly payments such as the holiday allowance may be missing.",
+    "Eurostat includes those payments but leaves out firms with fewer than 10 staff."
+  ],
+  "also": []
+}

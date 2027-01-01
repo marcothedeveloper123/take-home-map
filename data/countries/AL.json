@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "INSTAT, wage series by quarter"
+  },
+  "intro": "The statistics office publishes this median every quarter. We use the average of the four quarters of 2025.",
+  "notes": [
+    "The office doesn’t say how it counts part-time staff.",
+    "Tax follows the 2025 bands as tax advisers describe them, because Eurostat and the OECD have no rate for Albania."
+  ],
+  "also": []
+}

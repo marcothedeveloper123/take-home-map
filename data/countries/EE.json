@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistics Estonia, table PA103"
+  },
+  "intro": "The statistics office counts all employees. Eurostat counts full-time staff only.",
+  "notes": [
+    "The statistics office counts all employees and doesn’t separate full-time. Part-time staff may pull its figure down.",
+    "Eurostat counts full-time staff only, and leaves out firms with fewer than 10 staff."
+  ],
+  "also": []
+}

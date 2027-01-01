@@ -1,0 +1,19 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "This is an estimate. The newest full-time median is from 2022, so we raised a survey figure to 2025.",
+  "notes": [
+    "A parliamentary answer gives a 2024 median of €20,800 a year before tax. It is basic pay without bonuses, and seems to include part-time staff."
+  ],
+  "also": [
+    {
+      "title": "Parliament of Malta, question 32824",
+      "url": "https://parlament.mt/api/v1/legacy-files/media/136697/pq32824.pdf"
+    }
+  ]
+}

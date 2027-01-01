@@ -1,0 +1,19 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "This is an estimate. The newest full-time median we could open is from 2022, so we raised a survey figure to 2025.",
+  "notes": [
+    "A research company, Trexima, gives €1,571 a month before tax for early 2026, but doesn’t say whom it counts. We couldn’t open the statistics office’s 2025 median."
+  ],
+  "also": [
+    {
+      "title": "Trexima, average wages",
+      "url": "https://www.trexima.sk/en/services/average-wages/"
+    }
+  ]
+}

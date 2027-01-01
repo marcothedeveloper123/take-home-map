@@ -1,0 +1,93 @@
+name: A figure is wrong
+description: Tell us about a country's figure that should be different, and where the right one is published.
+title: "Figure: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything you write here is public. **Please don't post your own payslip, your employer, or other personal details.** One person's pay can't show what the median is.
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: The figure, the year, the tax, whom it counts, or the link.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to an official source
+      description: A statistics office, a ministry, Eurostat or the OECD. Link to the page or table that holds the number.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: figure
+    attributes:
+      label: The figure, as the source publishes it
+      description: With its currency. Say where on the page it is, such as the table and row.
+      placeholder: NOK 57,970, table 11418, all occupations
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Which year is it for?
+      placeholder: "2025"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Is it a median?
+      description: Half earn more than a median and half earn less. An average is a different number.
+      options:
+        - Median
+        - Average
+        - I don't know
+    validations:
+      required: true
+  - type: dropdown
+    id: staff
+    attributes:
+      label: Whom does it count?
+      options:
+        - Full-time staff
+        - Everyone, with part-time pay counted as if the person worked full-time
+        - Everyone, part-time pay as it is
+        - I don't know
+    validations:
+      required: true
+  - type: dropdown
+    id: tax
+    attributes:
+      label: Before or after tax?
+      options:
+        - Before tax and contributions
+        - After contributions, before income tax
+        - After tax and contributions
+        - I don't know
+    validations:
+      required: true
+  - type: dropdown
+    id: period
+    attributes:
+      label: For a month or a year?
+      options:
+        - A month
+        - A year
+        - An hour
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Such as 13th or 14th salaries, or who is left out.

@@ -1,0 +1,16 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistics Poland, pay distribution 2025"
+  },
+  "intro": "The statistics office publishes a median every month. This is the average of ten months of 2025.",
+  "notes": [
+    "February and September are missing from our average. The link opens the release for December.",
+    "The office says elsewhere that it counts part-time pay as if the person worked full-time.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+  ],
+  "also": []
+}

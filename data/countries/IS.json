@@ -1,0 +1,14 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistics Iceland, table VIN02004"
+  },
+  "intro": "The statistics office publishes this median for full-time staff, with overtime.",
+  "notes": [
+    "The tax rate may leave out compulsory pension contributions, so real take-home pay could be lower."
+  ],
+  "also": []
+}

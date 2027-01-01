@@ -1,0 +1,26 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistics Denmark, pay structure 2025",
+    "amountNote": "without pension"
+  },
+  "intro": "The statistics office publishes DKK 48,700 a month with pension contributions. We took those off first.",
+  "notes": [
+    "Pension contributions were 12.4% of pay in the office’s 2022 breakdown, the newest we found. That leaves about DKK 42,675.",
+    "Overtime is left out. Part-time pay is counted as if everyone worked full-time, which is 37 hours a week in Denmark.",
+    "The link opens an archived copy, because the office’s own page didn’t answer when we checked."
+  ],
+  "also": [
+    {
+      "title": "Statistics Denmark, how it counts a full-time month (archived)",
+      "url": "https://web.archive.org/web/2024/https://www.dst.dk/en/Statistik/dokumentation/documentationofstatistics/structure-of-earnings/statistical-presentation"
+    },
+    {
+      "title": "Statistics Denmark, pay breakdown (archived)",
+      "url": "https://web.archive.org/web/20240527100428/https://www.dst.dk/da/Statistik/emner/arbejde-og-indkomst/indkomst-og-loen/loen"
+    }
+  ]
+}

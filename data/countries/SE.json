@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistics Sweden, pay by sector 2025"
+  },
+  "intro": "The statistics office publishes this median for the whole economy.",
+  "notes": [
+    "Part-time pay is counted as if the person worked full-time. We couldn’t confirm whether bonuses are included.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+  ],
+  "also": []
+}

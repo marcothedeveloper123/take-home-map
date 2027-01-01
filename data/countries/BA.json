@@ -1,0 +1,20 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Agency for Statistics, earnings survey 2022"
+  },
+  "intro": "This is an estimate. The only official median is from 2022, so we raised it to 2025.",
+  "notes": [
+    "We raised it by the growth in average take-home pay, from KM 1,122 to KM 1,570 a month.",
+    "Eurostat’s monthly figure for the same year would give about €710."
+  ],
+  "also": [
+    {
+      "title": "Agency for Statistics, average pay in 2025",
+      "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2026/LAB_04_2025_H2_1_BS.pdf"
+    }
+  ]
+}

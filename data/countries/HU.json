@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Hungarian Central Statistical Office, full-time earnings"
+  },
+  "intro": "The statistics office publishes this median for the full year.",
+  "notes": [
+    "It counts full-time staff of all employers.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+  ],
+  "also": []
+}

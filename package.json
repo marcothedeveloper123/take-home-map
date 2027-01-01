@@ -1,0 +1,54 @@
+{
+  "name": "take-home-map",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A map of what a month's typical pay buys across Europe, with the official source of every figure",
+  "license": "MIT AND CC-BY-4.0",
+  "homepage": "https://github.com/marcothedeveloper123/take-home-map#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcothedeveloper123/take-home-map.git"
+  },
+  "bugs": "https://github.com/marcothedeveloper123/take-home-map/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "site": "npm run build && vite preview",
+    "build:hosted": "tsc --noEmit && vite build --mode hosted",
+    "hosting:check": "npm run build:hosted && wrangler deploy --dry-run",
+    "hosting:local": "npm run build:hosted && wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "data": "node scripts/build-areas.ts && node scripts/build-sources.ts && node scripts/build-credits.ts",
+    "data:growth": "node scripts/fetch-growth.ts",
+    "data:prices": "node scripts/fetch-prices.ts"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^6.0.3",
+    "@fontsource/barlow-semi-condensed": "^6.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^29.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12",
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
+  }
+}

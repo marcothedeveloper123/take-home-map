@@ -1,0 +1,16 @@
+{
+  "first": {
+    "label": [
+      "Employer",
+      "records"
+    ],
+    "title": "Employer records for 2024, Madeira statistics office"
+  },
+  "intro": "Employer records seem to leave out holiday and Christmas pay. Eurostat includes it, but leaves out small firms.",
+  "notes": [
+    "Employer records seem to leave out holiday and Christmas pay, so we count 14 payments a year. They probably leave out most of public administration.",
+    "Eurostat includes those payments but leaves out firms with fewer than 10 staff.",
+    "Madeira’s statistics office gives the national figure. We couldn’t open Statistics Portugal’s own table."
+  ],
+  "also": []
+}

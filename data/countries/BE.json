@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statbel, overview of Belgian wages, 2022"
+  },
+  "intro": "This is an estimate. The newest full-time median is from October 2022, so we raised it to 2025.",
+  "notes": [
+    "We count 13.92 payments a year: 12 months, a 13th month and holiday pay worth 92% of a month. The published figure leaves the last two out.",
+    "The figure leaves out public administration, education and health, and firms with fewer than 10 staff."
+  ],
+  "also": []
+}

@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Federal Statistical Office, earnings survey 2024"
+  },
+  "intro": "The statistics office publishes this median for the whole economy. It is for 2024, and we haven’t raised it to 2025.",
+  "notes": [
+    "A twelfth of the 13th salary and bonuses is already included.",
+    "The tax rate leaves out workplace pension contributions, so real take-home pay is lower."
+  ],
+  "also": []
+}

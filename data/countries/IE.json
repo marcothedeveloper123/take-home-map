@@ -1,0 +1,19 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "This is an estimate. The newest full-time median is from 2022, so we raised a survey figure to 2025.",
+  "notes": [
+    "The statistics office’s 2025 median is €46,305 a year before tax, but it includes part-time staff."
+  ],
+  "also": [
+    {
+      "title": "Central Statistics Office, earnings in 2025",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-eaads/earningsanalysisusingadministrativedatasources2025/annualearnings/"
+    }
+  ]
+}

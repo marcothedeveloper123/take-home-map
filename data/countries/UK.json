@@ -1,0 +1,20 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "ONS, annual survey of hours and earnings 2025"
+  },
+  "intro": "The statistics office publishes this yearly median for full-time staff.",
+  "notes": [
+    "It counts people in the same job for at least a year.",
+    "The figure for the year to April 2026 is £40,911 before tax. This map describes 2025."
+  ],
+  "also": [
+    {
+      "title": "ONS, annual survey 2026",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2026"
+    }
+  ]
+}

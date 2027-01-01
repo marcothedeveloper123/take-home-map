@@ -1,0 +1,18 @@
+# Sent by Cloudflare with every file of the site. Nothing else reads this file. See docs/hosting.md.
+# The policy allows this site's own files and nothing from anywhere else. It needs no exception, and it also
+# stops scripts that the host could add, such as Cloudflare Web Analytics.
+# no-referrer keeps a reader's figure, which is part of the address, out of every other request.
+
+/take-home/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()
+  Cache-Control: public, max-age=0, must-revalidate
+
+# These names change with their content, so a browser may use its copy at once and check it afterwards. They are not
+# "immutable": in the seconds of a release a server may not have a new file yet, and it then answers with the page
+# instead. A browser would keep that wrong answer for as long as this says.
+/take-home/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=31536000

@@ -1,0 +1,20 @@
+// How the site would run on Cloudflare: files only, and no code of ours on the server. See docs/hosting.md.
+// It has no route and no address on purpose, so a deploy by mistake reaches nobody.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "take-home-map",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist-hosted",
+    // The one place that says where the site lives. vite.config.ts reads it, and a test checks public/_headers against it.
+    "base_path": "/take-home",
+    // Every page is index.html, which then reads the address.
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  // The privacy page says that we keep no logs of visitors.
+  "logpush": false,
+  "observability": { "enabled": false, "logs": { "enabled": false }, "traces": { "enabled": false } }
+}

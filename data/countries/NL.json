@@ -1,0 +1,20 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "This is an estimate. The Dutch statistics office publishes only an hourly median, so we raised a 2022 survey figure to 2025.",
+  "notes": [
+    "The hourly median is €26.90 before tax for 2025.",
+    "We raised the figure by the growth in the average wage that Eurostat uses for tax comparisons."
+  ],
+  "also": [
+    {
+      "title": "Statistics Netherlands, hourly pay",
+      "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86355NED/table"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "The survey counts full-time staff only. The statistics office counts everyone with regular work.",
+  "notes": [
+    "The statistics office’s median includes part-time staff, which pulls it down.",
+    "The office says its figure includes 13th and 14th salaries but not how it spreads them. We count 12 payments a year.",
+    "Tax on the lower figure is smaller because the pay is lower. We worked it out from the 2025 rules: 8.8% social insurance, 2.65% health contribution, and no income tax on the first €19,500 a year."
+  ],
+  "also": [
+    {
+      "title": "PwC, Cyprus income tax bands",
+      "url": "https://taxsummaries.pwc.com/cyprus/individual/taxes-on-personal-income"
+    },
+    {
+      "title": "PwC, Cyprus employee contributions",
+      "url": "https://taxsummaries.pwc.com/cyprus/individual/other-taxes"
+    }
+  ],
+  "second": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "CYSTAT, earnings of employees 2025",
+    "url": "https://library.cystat.gov.cy/NEW/Earnings-2025-EN-191026.pdf",
+    "year": 2025,
+    "yearLabel": "2025, final",
+    "coverage": "All employees with regular work, including part-time. Bonuses and extra salaries included.",
+    "amount": 1953,
+    "payments": 12,
+    "growth": 1,
+    "rate": 1,
+    "currency": "EUR",
+    "kept": 0.875,
+    "basis": "gross"
+  }
+}

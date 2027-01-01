@@ -1,0 +1,195 @@
+@import "@fontsource/anton/400.css";
+@import "@fontsource/barlow-semi-condensed/500.css";
+@import "@fontsource/barlow-semi-condensed/600.css";
+@import "@fontsource/barlow-semi-condensed/700.css";
+@import "tailwindcss";
+@import "./country/slip.css" layer(components);
+@import "./front/poster.css" layer(components);
+
+@theme {
+  --font-sans: "Barlow Semi Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  /* The title and every figure, on the map, in the panels and on the payslip. src/map/lettering.ts holds its measurements. */
+  --font-poster: "Anton", "Impact", "Arial Narrow", sans-serif;
+  /* Every text on the pages has one of these sizes. The map adds its own, and the title fills the room it has. */
+  --text-small: 15px;
+  --text-small--line-height: 19px;
+  --text-body: 18px;
+  --text-body--line-height: 24px;
+  --text-large: 24px;
+  --text-large--line-height: 32px;
+  --text-title: 48px;
+  --text-title--line-height: 58px;
+  --color-ink: #17313f;
+  --color-muted: #344c58;
+  --color-pen: #1846a8;
+  --color-pen-dark: #123783;
+  --color-sea: #a9cfdf;
+  --color-paper: #deedf3;
+  --color-band: #e7f1f5;
+  --color-rule: #bccfd7;
+  --color-hair: #d9e4e9;
+  --color-edge: #6f8995;
+  --color-alarm: #8f1d14;
+  --shadow-sheet: 0 12px 30px rgb(23 49 63 / 0.24);
+  --shadow-side: 0 4px 24px rgb(23 49 63 / 0.28);
+  --breakpoint-pane: 900px;
+  --breakpoint-wide: 1240px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgb(23 49 63 / 0.12);
+  }
+  body {
+    @apply bg-paper font-sans text-body font-medium text-ink;
+  }
+  h1, h2 {
+    font-family: var(--font-poster);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p, dd, li {
+    text-wrap: pretty;
+  }
+  a, button, select, input {
+    touch-action: manipulation;
+  }
+  button, select, [role="button"] {
+    cursor: pointer;
+  }
+  /* Blue means the reader's own change, so the browser's blue cross turns grey. */
+  ::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(0.6);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  border-radius: 2px;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@layer components {
+  .land {
+    cursor: pointer;
+  }
+  /* Fingers on the map move and zoom the map, never the page. */
+  .zoomable {
+    touch-action: none;
+  }
+  .zoomable[data-zoomed] {
+    cursor: grab;
+  }
+  .zoomable[data-dragging],
+  .zoomable[data-dragging] * {
+    cursor: grabbing;
+  }
+  /* A country rises under the pointer or a finger, and settles back. */
+  .lift {
+    transform: translateY(var(--up));
+    animation: rise 140ms ease-out;
+  }
+  .lift-down {
+    animation: settle 140ms ease-in both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lift {
+      animation: none;
+    }
+  }
+  /* The raised country's tag. Its words have the sizes that map/tag.ts measures with. */
+  .map-tag {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #fffdf5;
+    box-shadow: 0 2px 7px rgb(23 49 63 / 0.35);
+    color: var(--color-ink);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    touch-action: none;
+  }
+  /* A finger needs more height than the tag shows. */
+  .map-tag::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+  .map-tag-figure {
+    font: 400 24px / 1 var(--font-poster);
+  }
+  .map-tag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .map-tag-pay {
+    display: block;
+    margin-top: 3px;
+    font-size: 14px;
+  }
+  .map-tag-arrow {
+    width: 8px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: translate 140ms ease-out;
+  }
+  .map-tag:hover .map-tag-arrow {
+    translate: 3px;
+  }
+  /* Words about waiting appear only once the wait can be noticed. */
+  .late {
+    animation: appear 1ms 300ms both;
+  }
+  /* Anton's letters take clicks well above and below the line they stand on, so links lie over them. */
+  a, button {
+    position: relative;
+    z-index: 1;
+  }
+  /* A line of figures as wide as its box. The box sets `container-type`. */
+  .fit {
+    font-family: var(--font-poster);
+    white-space: nowrap;
+  }
+  .poster-button {
+    display: inline-block;
+    padding: 10px 20px 11px;
+    background: var(--on, var(--color-ink));
+    color: var(--tone, #fff);
+    font: 400 22px / 1.3 var(--font-poster);
+    text-align: center;
+    text-decoration: none;
+  }
+  .poster-button:hover {
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes rise {
+  from { transform: none; opacity: 0; }
+}
+
+@keyframes settle {
+  from { transform: translateY(var(--up)); }
+  to { transform: none; opacity: 0; }
+}
+
+@keyframes appear {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}

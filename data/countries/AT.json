@@ -1,0 +1,20 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistics Austria, monthly income 2025"
+  },
+  "intro": "The statistics office publishes this figure after tax.",
+  "notes": [
+    "The 13th and 14th salaries are spread over the 12 months.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+  ],
+  "also": [
+    {
+      "title": "Statistics Austria, net yearly income of full-time staff",
+      "url": "https://www.statistik.at/fileadmin/pages/333/7_nettojahreseinkommen_der_ganzjaehrig_vollzeitbeschaeftigten_2025_074885.ods"
+    }
+  ]
+}

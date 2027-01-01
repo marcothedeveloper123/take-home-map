@@ -1,0 +1,19 @@
+{
+  "first": {
+    "label": [
+      "Eurostat",
+      "survey"
+    ],
+    "title": "Eurostat Structure of Earnings Survey, 2022"
+  },
+  "intro": "This is an estimate. The newest full-time median we could open is from 2022, so we raised a survey figure to 2025.",
+  "notes": [
+    "The social insurance agency’s median for late 2025 is €1,232 after tax. It doesn’t say whether part-time staff are counted, and we read it in a news article because we couldn’t open the agency’s site."
+  ],
+  "also": [
+    {
+      "title": "LRT, report on the agency’s figure",
+      "url": "https://www.lrt.lt/en/news-in-english/19/2849256/average-monthly-wage-in-lithuania-rises-to-eur1-514-sodra"
+    }
+  ]
+}

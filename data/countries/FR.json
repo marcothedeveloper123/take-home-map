@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Insee, private",
+      "sector"
+    ],
+    "title": "Insee, private-sector pay in 2025"
+  },
+  "intro": "This figure covers the private sector only. Public-sector pay is higher, so a figure for everyone would be somewhat above it.",
+  "notes": [
+    "Insee’s figure already has contributions taken off. We took off income tax for a single person, about €105 a month.",
+    "The public-sector median was €2,450 a month in 2024, before income tax."
+  ],
+  "also": []
+}

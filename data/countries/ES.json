@@ -1,0 +1,20 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "INE, pay structure survey 2022"
+  },
+  "intro": "This is an estimate. The newest full-time median is from 2022, so we raised it to 2025.",
+  "notes": [
+    "A newer median, €24,497 a year before tax for 2024, includes part-time staff.",
+    "The figure leaves out agriculture."
+  ],
+  "also": [
+    {
+      "title": "INE, pay survey 2024",
+      "url": "https://www.ine.es/dyngs/Prensa/EAES2024.htm"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Czech Statistical Office, pay structure 2025"
+  },
+  "intro": "The statistics office publishes this median for the whole year.",
+  "notes": [
+    "This is pay for full-time jobs, with bonuses and extra salaries.",
+    "Eurostat’s survey leaves out firms with fewer than 10 staff, and public administration."
+  ],
+  "also": []
+}

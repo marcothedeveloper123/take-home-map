@@ -1,0 +1,15 @@
+{
+  "first": {
+    "label": [
+      "Statistics",
+      "office"
+    ],
+    "title": "Statistical Office, open data"
+  },
+  "intro": "The statistics office publishes a median after tax every month. This is the average of all twelve months of 2025.",
+  "notes": [
+    "It counts all employees in tax returns, with bonuses. The office doesn’t say whether part-time staff are counted.",
+    "We have no tax rate for Serbia, so your version has to be an after-tax figure."
+  ],
+  "also": []
+}
