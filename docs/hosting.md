@@ -74,7 +74,7 @@ Cloudflare's own pages on this: [the EU and other places](https://developers.clo
 The domain serves other sites, so change nothing that applies to all of it.
 
 - **Bot Fight Mode stays off.** It covers the whole domain and can't be limited to one address. It sets the cookie `__cf_bm`, and the privacy page says that we set none.
-- **Web Analytics stays off.** It would make the privacy page wrong. Cloudflare can add its script to a page by itself, so check after the first release. The policy in `public/_headers` blocks that script in any case.
+- **Web Analytics stays off.** It would make the privacy page wrong. Cloudflare adds its script to every page of this domain by itself, as the first release showed. `no-transform` in `public/_headers` stops that here, and the policy in the same file blocks the script in any case.
 - **Logs stay off** in `wrangler.jsonc`, because the privacy page says that we keep none.
 
 ## More projects on the same host

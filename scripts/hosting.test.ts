@@ -22,12 +22,15 @@ describe("the hosting setup", () => {
   });
   it("sends its headers for the path the site lives under", () => {
     expect(config.assets.base_path).toMatch(/^\/[a-z-]+$/);
-    expect(rules.map((r) => r.path)).toEqual([`${config.assets.base_path}/*`, `${config.assets.base_path}/assets/*`]);
+    expect(rules.map((r) => r.path)).toEqual(["/*", "/areas.json", "/assets/*"].map((path) => config.assets.base_path + path));
   });
   it("lets a page load this site's own files and nothing else", () => {
     const policy = /Content-Security-Policy: (.+)/.exec(rules[0]!.lines)![1]!.split("; ");
     expect(policy).toContain("default-src 'none'");
     expect(policy.filter((p) => !/^[a-z-]+ '(self|none)'$/.test(p))).toEqual([]);
+  });
+  it("lets the host add no script to a page", () => {
+    expect(rules[0]!.lines).toContain("no-transform");
   });
   it("has the picture that a shared link shows", () => {
     const png = readFileSync("public/share.png");
@@ -35,7 +38,7 @@ describe("the hosting setup", () => {
     for (const [, size] of read("vite.config.ts").matchAll(/og\("image:(?:width|height)", "(\d+)"/g)) expect([1200, 630]).toContain(Number(size));
   });
   it("lets no wrong answer stay in a browser for more than an hour", () => {
-    expect(read("public/_headers").match(/max-age=\d+/g)).toEqual(["max-age=0", "max-age=3600"]);
+    expect(read("public/_headers").match(/max-age=\d+/g)).toEqual(["max-age=0", "max-age=0", "max-age=3600"]);
     expect(rules.some((r) => r.lines.includes("immutable"))).toBe(false);
   });
   it("has one exact version of Wrangler, and no command that deploys", () => {
