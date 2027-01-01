@@ -4,6 +4,7 @@ import { inward } from "./base.ts";
 export type Route =
   | { page: "map"; pick?: string; list: boolean }
   | { page: "country"; code: string; change?: string }
+  | { page: "send"; code: string }
   | { page: "how" | "credits" | "privacy" }
   | { page: "missing" };
 
@@ -27,6 +28,8 @@ export function readRoute(address: string): Route {
   if (path === undefined) return { page: "missing" };
   const country = path.match(/^\/country\/([A-Za-z0-9]{2,5})$/);
   if (country) return { page: "country", code: country[1]!.toUpperCase(), ...(url.searchParams.has("change") && { change: url.searchParams.get("change") || "amount" }) };
+  const send = path.match(/^\/country\/([A-Za-z0-9]{2,5})\/send$/);
+  if (send) return { page: "send", code: send[1]!.toUpperCase() };
   if (path === "/how-we-check") return { page: "how" };
   if (path === "/credits" || path === "/privacy") return { page: path === "/credits" ? "credits" : "privacy" };
   if (path !== "") return { page: "missing" };

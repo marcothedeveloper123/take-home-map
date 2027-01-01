@@ -4,7 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { address, freshTab, ok, open } from "../testing/browser.tsx";
 import { CREDITS } from "./credits.ts";
-import { ADDRESS, RESPONSIBLE } from "./PrivacyPage.tsx";
+import { ADDRESS } from "../lib/contact.ts";
+import { RESPONSIBLE } from "./PrivacyPage.tsx";
 
 freshTab();
 
@@ -35,7 +36,7 @@ describe("the privacy page", () => {
     open("/privacy");
     expect(text()).toContain(`${RESPONSIBLE} runs this site`);
     expect(document.title).toBe("Privacy · What a month’s pay buys in Europe");
-    for (const page of ["/", "/?list", "/?pick=PT", "/country/PT", "/country/PT?change", "/how-we-check", "/credits", "/nothing"]) {
+    for (const page of ["/", "/?list", "/?pick=PT", "/country/PT", "/country/PT?change", "/country/PT/send", "/how-we-check", "/credits", "/nothing"]) {
       cleanup();
       open(page);
       await screen.findAllByRole("link");

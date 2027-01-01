@@ -16,8 +16,10 @@ const SELF = "scripts/private.test.ts";
 /** What its owner chose to make public, and the only files that may hold it. */
 const PUBLIC = [
   { text: "Marco Bottaro", files: ["LICENSE", "LICENSE-CONTENT.md", "src/about/PrivacyPage.tsx"] },
-  { text: "apps@bottaro.me", files: ["CODE_OF_CONDUCT.md", "SECURITY.md", "src/about/PrivacyPage.tsx"] },
-  { text: "projects.bottaro.me", files: ["docs/hosting.md"] },
+  { text: "apps@bottaro.me", files: ["CODE_OF_CONDUCT.md", "SECURITY.md", "src/lib/contact.ts", "wrangler.jsonc", "docs/hosting.md"] },
+  { text: "projects.bottaro.me", files: ["docs/hosting.md", "wrangler.jsonc", "worker/addresses.ts"] },
+  // The mail records that the owner has to check before the form can send.
+  ...["", "_dmarc.", "_dmarc.projects.", "cf-bounce.projects.", "cf-bounce._domainkey.projects."].map((at) => ({ text: `${at}bottaro.me`, files: ["docs/hosting.md"] })),
 ];
 
 /** Staged text files that hold any of these patterns. */
@@ -32,7 +34,8 @@ function holdingMore(pattern: string, how: string[]): string[] {
   return holding([pattern], [...how, "-E"]).filter((file) => {
     const rest = PUBLIC.filter((p) => file === SELF || p.files.includes(file)).reduce(
       (text, p) => text.replace(new RegExp(`(?<![\\w.+-])${p.text.replaceAll(".", "\\.")}(?![\\w-]|\\.\\w)`, "g"), ""),
-      git("show", `:${file}`),
+      // Nobody can own an address at example.org, which is reserved for examples.
+      git("show", `:${file}`).replace(/[\w.+-]+@example\.org\b/g, ""),
     );
     return new RegExp(how.includes("-w") ? `\\b(${pattern})\\b` : pattern, "im").test(rest);
   });
