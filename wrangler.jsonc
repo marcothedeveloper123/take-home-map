@@ -1,5 +1,5 @@
-// How the site would run on Cloudflare: files, and one address that stores what the form sends. See docs/hosting.md.
-// It has no route and no address on purpose, so a deploy by mistake reaches nobody.
+// How the site runs on Cloudflare: files, and one address that stores what the form sends. See docs/hosting.md.
+// A deploy replaces the live site at once. Only the owner can run one.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "take-home-map",
@@ -11,7 +11,7 @@
     "base_path": "/take-home",
     // Every page is index.html, which then reads the address.
     "not_found_handling": "single-page-application",
-    // The form sends here. Every other address is a file and doesn't run the Worker.
+    // The form sends here. Under this path, every other address is a file and doesn't run the Worker.
     "run_worker_first": ["/take-home/send"]
   },
   // What readers send, until `npm run inbox` has moved it. Wrangler finds the database by its name, so its id stays out of
@@ -22,6 +22,9 @@
     { "name": "PER_READER", "namespace_id": "3501", "simple": { "limit": 5, "period": 60 } },
     { "name": "EVERYONE", "namespace_id": "3502", "simple": { "limit": 30, "period": 60 } }
   ],
+  // Cloudflare made this address and its DNS record with the first deploy. Another project on it gets a route of its own,
+  // such as projects.bottaro.me/NAME*, and Cloudflare runs that before this Worker.
+  "routes": [{ "pattern": "projects.bottaro.me", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
   "send_metrics": false,

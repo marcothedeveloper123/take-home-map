@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import worker, { type Env } from "./index.ts";
+import worker, { type Env, HOME } from "./index.ts";
 
 const SITE = "https://map.example/take-home";
 const good = { code: "PT", figure: "PT_958.8_14_gross_2025", how: "Table 3 of https://www.ine.pt/pay", name: "Ana", email: "ana@example.org", subject: "" };
@@ -67,6 +67,14 @@ describe("what a reader writes", () => {
   });
 });
 
+describe("the bare host", () => {
+  it("leads to the map, where the site lives", async () => {
+    const res = await setUp().ask(null, { method: "GET", path: "/.." });
+    expect([res.status, res.headers.get("Location")]).toEqual([302, `${HOME}/`]);
+    expect(readFileSync("wrangler.jsonc", "utf8")).toContain(`"base_path": "${HOME}"`);
+  });
+});
+
 describe("who may send", () => {
   it("is our own site, by POST and as JSON, and nobody can read a letter back", async () => {
     const { ask, rows } = setUp();
@@ -74,7 +82,7 @@ describe("who may send", () => {
     expect((await ask(good, { headers: { "Content-Type": "text/plain" } })).status).toBe(400);
     const got = await ask(good, { method: "GET" });
     expect([got.status, got.headers.get("Allow"), await got.text()]).toEqual([405, "POST", ""]);
-    expect((await ask(good, { path: "/other" })).status).toBe(404);
+    for (const path of ["/other", "/x/send", "/../send", "/../other/send", "/send/"]) expect((await ask(good, { path })).status, path).toBe(404);
     expect(rows()).toEqual([]);
   });
   it("is limited by address, and all together, without a cookie", async () => {
