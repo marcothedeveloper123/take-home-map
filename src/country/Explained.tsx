@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Area } from "../lib/types.ts";
-import { Outside } from "../parts/Link.tsx";
+import { Link, Outside } from "../parts/Link.tsx";
 import { Bar } from "./Bar.tsx";
 import { Check } from "./Check.tsx";
 import { apart, nameOf, shownSources } from "./compare.ts";
@@ -36,6 +36,8 @@ export function Explained({ area, steps }: { area: Area; steps: Steps }) {
             </section>
           ))}
         </div>
+        {/* An open step has this link itself, and starts at its own field. */}
+        {steps.better && !steps.step && <p className="mt-2"><Link href={steps.better("amount")} stay className="link inline-block py-1.5">Know a better figure?</Link></p>}
       </Part>
       <Sources area={area} />
       {area.sources.length > 1 && (
