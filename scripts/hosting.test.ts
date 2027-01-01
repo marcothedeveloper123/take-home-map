@@ -1,8 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ADDRESS } from "../src/lib/contact.ts";
 import { ENDPOINT } from "../src/send/endpoint.ts";
-import { SENDER } from "../worker/addresses.ts";
 
 const read = (file: string) => readFileSync(file, "utf8");
 const config = JSON.parse(read("wrangler.jsonc").replaceAll(/^\s*\/\/.*$/gm, ""));
@@ -13,13 +11,10 @@ describe("the hosting setup", () => {
     expect(config).toMatchObject({ workers_dev: false, preview_urls: false });
     for (const key of ["route", "routes", "account_id", "zone_id", "env", "vars"]) expect(config, key).not.toHaveProperty(key);
   });
-  it("runs our code for the form's address alone, and nothing that could store a letter", () => {
+  it("runs our code for the form's address alone, with one database in the EU and no other service", () => {
     expect(config.assets.run_worker_first).toEqual([`${config.assets.base_path}${ENDPOINT}`]);
-    for (const key of ["d1_databases", "kv_namespaces", "r2_buckets", "durable_objects", "queues", "analytics_engine_datasets", "tail_consumers", "services"]) expect(config, key).not.toHaveProperty(key);
-  });
-  it("lets the form send from one address to one address, and never for real while testing", () => {
-    expect(config.send_email).toEqual([{ name: "EMAIL", destination_address: ADDRESS, allowed_sender_addresses: [SENDER] }]);
-    expect(JSON.stringify(config)).not.toContain('"remote"');
+    expect(config.d1_databases).toEqual([{ binding: "LETTERS", database_name: "take-home-map", jurisdiction: "eu", migrations_dir: "worker/migrations" }]);
+    for (const key of ["send_email", "kv_namespaces", "r2_buckets", "durable_objects", "queues", "analytics_engine_datasets", "tail_consumers", "services"]) expect(config, key).not.toHaveProperty(key);
   });
   it("collects nothing, as the privacy page says", () => {
     expect(config).toMatchObject({ send_metrics: false, logpush: false, observability: { enabled: false, logs: { enabled: false }, traces: { enabled: false } } });

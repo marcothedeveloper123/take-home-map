@@ -22,7 +22,7 @@ describe("details first, then another figure", () => {
     const tax = await screen.findByRole("button", { name: "21.5%, Employer records" });
     const better = () => screen.queryAllByText(/better figure/);
     await waitFor(() => expect(document.body.style.background, "Safari’s bars take the page’s colour").not.toBe(""));
-    expect(document.querySelector("main")!.textContent).not.toMatch(/better figure|wrong/i);
+    expect(document.querySelector("main")!.textContent).not.toMatch(/better figure/i);
     await userEvent.click(tax);
     expect(tax.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText(/21.5% goes to tax and contributions, for a single person/)).toBeTruthy();

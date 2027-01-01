@@ -1,39 +1,41 @@
 import { describe, expect, it } from "vitest";
 import { fixedAreas } from "../testing/figures.ts";
-import { checkLetter, isEmail, type Letter, LONGEST, readLink } from "./letter.ts";
+import { checkLetter, isEmail, type Letter, LONGEST } from "./letter.ts";
 
-const good: Letter = { code: "PT", figure: "PT_958.8_14_gross_2025", source: "https://www.ine.pt/pay", message: "", name: "", email: "", subject: "" };
+const good: Letter = { code: "PT", figure: "PT_958.8_14_gross_2025", how: "My union's survey", name: "", email: "", subject: "" };
+const check = (part: object) => checkLetter({ ...good, ...part }, fixedAreas);
 const problems = (part: object) => {
-  const r = checkLetter({ ...good, ...part }, fixedAreas);
+  const r = check(part);
   return "problems" in r ? Object.keys(r.problems) : [];
+};
+const howOf = (how: string) => {
+  const r = check({ how });
+  return "typed" in r ? r.typed.how : undefined;
 };
 
 describe("a letter", () => {
-  it("needs a country and a link, and nothing else", () => {
+  it("needs a country and how they know, and nothing else", () => {
     expect(problems({})).toEqual([]);
     expect(problems({ figure: "" })).toEqual([]);
-    expect(problems({ source: " " })).toEqual(["source"]);
+    for (const how of ["", " \n\t", "\u200b\u202e"]) expect(problems({ how }), JSON.stringify(how)).toEqual(["how"]);
     expect(problems({ code: "XX", figure: "" })).toEqual(["code"]);
+  });
+  it("takes any words as a source, and leaves a link as the text it is", () => {
+    for (const how of ["I do payroll", "www.ine.pt", "https://www.ine.pt/pay?a=1", "javascript:alert(1)", "<b>=1+1</b>"]) expect(howOf(how)).toBe(how);
   });
   it("has a figure that the map could show, for its own country only", () => {
     for (const figure of ["PT_1_99_gross_2025", "PT_99999999_14_gross_2025", "PT_958.8_14_gross_1999", "LV_1200_12_net_2025", "PT_958.8_14_gross_2025-LV_1200_12_net_2025", "nonsense"]) expect(problems({ figure }), figure).toContain("figure");
   });
   it("is refused when a part is missing, too long or not text", () => {
-    for (const raw of [undefined, null, 7, "text", [], { ...good, message: 5 }, { ...good, email: undefined }]) expect(checkLetter(raw, fixedAreas)).toHaveProperty("problems");
-    for (const [field, n] of Object.entries(LONGEST)) expect(problems({ [field]: `https://a.pt/${"a".repeat(n)}` }), field).toEqual([field]);
+    for (const raw of [undefined, null, 7, "text", [], { ...good, how: 5 }, { ...good, email: undefined }]) expect(checkLetter(raw, fixedAreas)).toHaveProperty("problems");
+    for (const [field, n] of Object.entries(LONGEST)) expect(problems({ [field]: "a".repeat(n + 1) }), field).toEqual([field]);
   });
   it("is refused when the field that no person sees is filled in", () => {
     expect(problems({ subject: "Hello" })).toEqual(["subject"]);
   });
-});
-
-describe("the link", () => {
-  it("may lack its https://, as people copy it", () => {
-    expect(readLink(" www.ine.pt/pay?a=1 ")).toBe("https://www.ine.pt/pay?a=1");
-    expect(readLink("http://www.ine.pt")).toBe("http://www.ine.pt/");
-  });
-  it("leads to a web page and hides nothing", () => {
-    for (const bad of ["javascript:alert(1)", "data:text/html,x", "ftp://ine.pt/a", "file:///etc/hosts", "mailto:a@b.pt", "https://ine.pt@evil.example", "https://localhost/a", "see the office", "https://", "https://a.pt\nBcc: b@c.pt"]) expect(readLink(bad), bad).toBeUndefined();
+  it("loses what hides or reorders text, and keeps its lines", () => {
+    expect(howOf(" Table 3\r\n\trow 7\u202e\u0007 ")).toBe("Table 3\n\trow 7");
+    expect(check({ name: "Ana\nB  C" })).toMatchObject({ typed: { name: "Ana B C" } });
   });
 });
 

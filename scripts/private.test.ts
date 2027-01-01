@@ -5,21 +5,22 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { people } from "./inbox/table.ts";
 
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 /** The unpublished folder, which only the site's owner has. Found through the shared .git folder, so that a second checkout finds it too. */
 const unpublished = join(dirname(git("rev-parse", "--path-format=absolute", "--git-common-dir")), "private");
 const comments = join(unpublished, "salary-map-feedback-log.xlsx");
+/** What readers sent with the form. `npm run inbox` writes it. */
+const feedback = join(unpublished, "feedback.csv");
 const linesOf = (file: string) => readFileSync(join(unpublished, "readers", file), "utf8").split("\n").filter(Boolean);
 
 const SELF = "scripts/private.test.ts";
 /** What its owner chose to make public, and the only files that may hold it. */
 const PUBLIC = [
   { text: "Marco Bottaro", files: ["LICENSE", "LICENSE-CONTENT.md", "src/about/PrivacyPage.tsx"] },
-  { text: "apps@bottaro.me", files: ["CODE_OF_CONDUCT.md", "SECURITY.md", "src/lib/contact.ts", "wrangler.jsonc", "docs/hosting.md"] },
-  { text: "projects.bottaro.me", files: ["docs/hosting.md", "wrangler.jsonc", "worker/addresses.ts"] },
-  // The mail records that the owner has to check before the form can send.
-  ...["", "_dmarc.", "_dmarc.projects.", "cf-bounce.projects.", "cf-bounce._domainkey.projects."].map((at) => ({ text: `${at}bottaro.me`, files: ["docs/hosting.md"] })),
+  { text: "apps@bottaro.me", files: ["CODE_OF_CONDUCT.md", "SECURITY.md", "src/lib/contact.ts"] },
+  { text: "projects.bottaro.me", files: ["docs/hosting.md"] },
 ];
 
 /** Staged text files that hold any of these patterns. */
@@ -56,7 +57,7 @@ describe("what is committed", () => {
     expect(holdingMore("[A-Za-z0-9._+-]+@[A-Za-z0-9-]+\\.(com|org|net|me|eu|io|dev)([^A-Za-z]|$)", [])).toEqual([]);
   });
   it("leaves the unpublished folder out", () => {
-    expect(git("ls-files", "private")).toBe("");
+    expect(git("ls-files", "private", ":(glob)**/feedback.csv*")).toBe("");
   });
   it.skipIf(!existsSync(comments))("has no reader's name and no sentence from a reader's comment", () => {
     const now = createHash("sha256").update(readFileSync(comments)).digest("hex");
@@ -65,5 +66,16 @@ describe("what is committed", () => {
     expect(names.length).toBeGreaterThan(20);
     expect(holding(names, ["-i", "-w", "-F"])).toEqual([]);
     expect(holding(linesOf("sentences.txt"), ["-i", "-F"])).toEqual([]);
+  });
+  it.skipIf(!existsSync(feedback))("has no name and no email address that came with the form", () => {
+    const sent = people(readFileSync(feedback, "utf8"));
+    // The owner tries the form too, with what is public already.
+    const ours = PUBLIC.map((p) => p.text.toLowerCase());
+    const theirs = (texts: string[]) => texts.filter((t) => !ours.some((o) => o.includes(t.toLowerCase())));
+    // A shorter name, such as Ana, is also part of ordinary text.
+    const long = theirs(sent.names).filter((n) => n.length >= 5);
+    const emails = theirs(sent.emails);
+    if (long.length) expect(holding(long, ["-i", "-w", "-F"])).toEqual([]);
+    if (emails.length) expect(holding(emails, ["-i", "-F"])).toEqual([]);
   });
 });

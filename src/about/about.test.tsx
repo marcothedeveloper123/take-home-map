@@ -45,6 +45,16 @@ describe("the privacy page", () => {
   });
 });
 
+describe("what the privacy page says about the form", () => {
+  it("tells where a message is kept, and that changing a figure alone saves nothing", () => {
+    open("/privacy");
+    expect(text()).toContain("in a database in the EU until we move it to a file on our own computer");
+    expect(text()).toContain("We delete your name and email address once we have answered you or decided");
+    expect(text()).toContain("We don’t save it, and it reaches us only if you send it");
+    expect(text()).not.toMatch(/iCloud|as one email/);
+  });
+});
+
 describe("the links at the foot", () => {
   it("are on every page and in the list, keep the reader's changes, and are not on the opening map", async () => {
     for (const page of ["/?list", "/country/PT", "/how-we-check", "/credits", "/privacy"]) {
