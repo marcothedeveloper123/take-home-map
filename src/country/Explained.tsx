@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import type { Area } from "../lib/types.ts";
-import { Link, Outside } from "../parts/Link.tsx";
+import { Outside } from "../parts/Link.tsx";
 import { Bar } from "./Bar.tsx";
 import { Check } from "./Check.tsx";
 import { apart, nameOf, shownSources } from "./compare.ts";
 import { Sources } from "./Sources.tsx";
 import { buys, homePay } from "./prices.ts";
 import { tallOf } from "./slip.ts";
+import { fixed } from "./Step.tsx";
 import { type Steps, Working } from "./Working.tsx";
+import { Wrong } from "./Wrong.tsx";
 
 /** The parts below the figure that its quiet links lead to. */
 export type PartName = "working" | "sources" | "compare";
@@ -37,7 +39,7 @@ export function Explained({ area, steps }: { area: Area; steps: Steps }) {
           ))}
         </div>
         {/* An open step has this link itself, and starts at its own field. */}
-        {steps.better && !steps.step && <p className="mt-2"><Link href={steps.better("amount")} stay className="link inline-block py-1.5">Know a better figure?</Link></p>}
+        {steps.better && (!steps.step || fixed(steps.step.key)) && <Wrong href={steps.better("amount")} />}
       </Part>
       <Sources area={area} />
       {area.sources.length > 1 && (

@@ -17,10 +17,10 @@ describe("details first, then another figure", () => {
     expect(within(panel).getByRole("link", { name: "See the full payslip" })).toBeTruthy();
     expect(panel.textContent).not.toMatch(offers);
   });
-  it("offers a better figure only where it explains one, and starts at the step that is open", async () => {
+  it("asks whether a figure looks wrong only where it explains one, and starts at the step that is open", async () => {
     open("/country/PT");
     const tax = await screen.findByRole("button", { name: "21.5%, Employer records" });
-    const better = () => screen.queryAllByText(/better figure/);
+    const better = () => screen.queryAllByText("Does this look wrong?");
     await waitFor(() => expect(document.body.style.background, "Safari’s bars take the page’s colour").not.toBe(""));
     expect(better().map((l) => l.closest(".part")?.querySelector("h2")?.id)).toEqual(["working"]);
     expect(better()[0]!.getAttribute("href")).toBe("/country/PT?change=amount");
@@ -41,9 +41,12 @@ describe("details first, then another figure", () => {
   });
   it("starts at the amount from the link under the sum", async () => {
     open("/country/PT");
-    await userEvent.click(await screen.findByRole("link", { name: "Know a better figure?" }));
+    await userEvent.click(await screen.findByRole("link", { name: "Does this look wrong?" }));
     expect(document.activeElement).toBe(screen.getByLabelText(/The median you know/));
-    expect(screen.queryByText("Know a better figure?")).toBeNull();
+    expect(screen.queryByText("Does this look wrong?")).toBeNull();
+    expect(screen.getByRole("link", { name: "Tell us what looks wrong" }).getAttribute("href")).toBe("/country/PT/send");
+    await userEvent.type(screen.getByLabelText(/The median you know/), "958.80");
+    expect(screen.queryByText("Tell us what looks wrong"), "a figure goes to us with “Send it to us”").toBeNull();
   });
   it("explains every step of every country", async () => {
     for (const { code } of fixedAreas) {

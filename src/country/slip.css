@@ -86,6 +86,7 @@
 .parts { display: grid; gap: 30px 56px; margin-top: 44px; }
 .part { min-width: 0; max-width: 46em; scroll-margin-top: 16px; }
 .part h2 { scroll-margin-top: 16px; }
+.first [name] { scroll-margin-top: 30vh; }
 
 .said { margin-top: 4px; font-size: 21px; line-height: 32px; }
 .own-sum .said-figure { color: var(--color-pen); }

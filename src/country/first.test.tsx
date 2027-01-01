@@ -23,14 +23,14 @@ it.each(fixedAreas.map((a) => [a.code, a] as const))("%s says one thing first, a
   expect(parts).toEqual(["How we work it out", "Sources", "What it counts and leaves out", ...(area.sources.length > 1 ? ["How the sources compare"] : [])]);
   for (const text of [area.intro, ...area.notes, ...area.sources.map((s) => s.coverage)]) expect(document.querySelector(".parts")!.textContent, text).toContain(text);
 });
-it("leads from the figure to its sum, and offers a better figure at no step that only Eurostat can change", async () => {
+it("leads from the figure to its sum, and starts no change at a step that only Eurostat can change", async () => {
   Element.prototype.scrollIntoView = () => {};
   open("/country/CZ");
   await userEvent.click(await screen.findByRole("button", { name: /^€1,590 a month at EU-average prices/ }));
   expect(document.activeElement?.id).toBe("working");
   await userEvent.click(screen.getByRole("button", { name: "0.898, Statistics office" }));
   expect(screen.getByText(/price level in Czechia at 89.8 for 2025/)).toBeTruthy();
-  expect(screen.queryByText("Know a better figure?")).toBeNull();
+  expect(screen.getByRole("link", { name: "Does this look wrong?" }).closest(".step")).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "€1,590, Statistics office" }));
   expect(document.querySelector(".step")!.textContent).toContain("÷ 0.898 = €1,58");
 });

@@ -11,7 +11,7 @@ export function OwnActions({ code, remove }: { code: string; remove: () => void 
       <div className="mt-1 flex flex-wrap items-start gap-x-6">
         <Link href={href("/")} className="link py-1.5">See {mine ? "your" : "the reader’s"} map</Link>
         <CopyLink href={href("/")} />
-        {mine && <Link href={href(`/country/${code}/send`)} className="link py-1.5">Send it to us</Link>}
+        <Link href={href(`/country/${code}/send`)} className="link py-1.5">Send it to us</Link>
         <button type="button" className="link py-1.5" onClick={remove}>Remove {mine ? "your" : "this"} version</button>
       </div>
     </div>
