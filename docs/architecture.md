@@ -1,6 +1,6 @@
 # How the site is put together
 
-The site is a set of static files. It has no server, no account and no database. It loads one file of figures, draws the map from outlines that are part of the page, and keeps a reader's changes in the page's address.
+The site is a set of static files, with one small program on the server that turns the form into an email. It has no account and no database. It loads one file of figures, draws the map from outlines that are part of the page, and keeps a reader's changes in the page's address.
 
 ## From a published number to the map
 
@@ -12,6 +12,15 @@ The site is a set of static files. It has no server, no account and no database.
 
 A reader's own figure enters at step 4. `src/lib/share.ts` writes it into the address and reads it back, and it then goes through the same calculation as a published one.
 
+## From the form to our mailbox
+
+1. A reader opens the form at `/country/CODE/send`, from their own version of a figure or from the sources on a country's page. The map itself never mentions it. `src/send/` holds the form. What they type stays in the page's memory (`kept.ts`), never in the address or on their device.
+2. `src/send/letter.ts` checks what they typed. `post.ts` sends it to one address, `/send` under the path the site lives under.
+3. `worker/index.ts` answers that address. It accepts only our own site, limits how often anyone can send, and runs the same check again, because anyone can send it anything.
+4. `worker/email.ts` writes one plain email, and Cloudflare sends it to us. The Worker keeps nothing, logs nothing and never opens the reader's link.
+
+Only the answer 204 counts as sent. On a host without the Worker, such as `npm run site`, the form therefore says that the message wasn't sent and gives our email address.
+
 ## The folders in `src/`
 
 | Folder | What it holds |
@@ -21,6 +30,7 @@ A reader's own figure enters at step 4. `src/lib/share.ts` writes it into the ad
 | `front/` | The first screen: title, key, and the panels that open over the map |
 | `map/` | The map: its outlines, zooming, and where each figure fits |
 | `country/` | A country's payslip, its explanations and the form for a reader's own figure |
+| `send/` | The form that sends us a figure or a source. The Worker uses its check too |
 | `how/` | The page "How we check" |
 | `parts/` | Small pieces that several screens use, such as links and the key |
 | `testing/` | What tests share, with a copy of the figures that never changes |
@@ -46,6 +56,8 @@ A reader's own figure enters at step 4. `src/lib/share.ts` writes it into the ad
 | The sentence above "All countries" | `src/lib/spread.ts` |
 | What opens when a step is tapped | `src/country/explain.ts` |
 | The colours of pay | `src/lib/colour.ts`. `src/lib/tone.ts` picks readable text for each |
+| What the form asks, and what it accepts | `src/send/SendForm.tsx` and `src/send/letter.ts` |
+| The email that the form becomes | `worker/email.ts` |
 | The questions on "How we check" | `src/how/HowPage.tsx` |
 | The sizes of figures on the map | `src/map/lettering.ts` and `src/map/labels.ts` |
 | Which time zone belongs to which country | `src/lib/zones.ts` |

@@ -1,0 +1,10 @@
+/* The form is one column, no wider than a line that is easy to read. */
+.send { max-width: 560px; }
+.send-form { display: grid; gap: 16px; margin-top: 10px; }
+/* 16px and up, because an iPhone zooms the page into any smaller field. */
+.send-field { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 9px 12px; background: #fff; font-size: 18px; line-height: 26px; scroll-margin-top: 90px; }
+.send-button { min-width: 160px; }
+.send-button[data-own] { --on: var(--color-pen); --tone: #fff; }
+.send-button[aria-disabled="true"] { cursor: progress; opacity: 0.7; }
+/* Out of sight and out of the keyboard's way. */
+.send-trap { position: absolute; left: -9999px; }

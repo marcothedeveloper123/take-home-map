@@ -1,16 +1,26 @@
-// How the site would run on Cloudflare: files only, and no code of ours on the server. See docs/hosting.md.
+// How the site would run on Cloudflare: files, and one address that turns the form into an email. See docs/hosting.md.
 // It has no route and no address on purpose, so a deploy by mistake reaches nobody.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "take-home-map",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-31",
   "assets": {
     "directory": "./dist-hosted",
     // The one place that says where the site lives. vite.config.ts reads it, and a test checks public/_headers against it.
     "base_path": "/take-home",
     // Every page is index.html, which then reads the address.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // The form sends here. Every other address is a file and doesn't run the Worker.
+    "run_worker_first": ["/take-home/send"]
   },
+  // The Worker can send from this one address to this one address. Never add "remote": it would send real emails while testing.
+  "send_email": [{ "name": "EMAIL", "destination_address": "apps@bottaro.me", "allowed_sender_addresses": ["take-home-map@projects.bottaro.me"] }],
+  // Against floods: how many letters one internet address, and everyone together, can send in 60 seconds.
+  "ratelimits": [
+    { "name": "PER_READER", "namespace_id": "3501", "simple": { "limit": 5, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "3502", "simple": { "limit": 30, "period": 60 } }
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "send_metrics": false,

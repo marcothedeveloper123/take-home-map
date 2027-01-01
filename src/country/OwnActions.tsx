@@ -3,7 +3,7 @@ import { Link } from "../parts/Link.tsx";
 import { useSite } from "../state/site.tsx";
 
 /** Who sees a change, and what its reader can do with it. */
-export function OwnActions({ remove }: { remove: () => void }) {
+export function OwnActions({ code, remove }: { code: string; remove: () => void }) {
   const { mine, href } = useSite();
   return (
     <div className="mt-3">
@@ -11,6 +11,7 @@ export function OwnActions({ remove }: { remove: () => void }) {
       <div className="mt-1 flex flex-wrap items-start gap-x-6">
         <Link href={href("/")} className="link py-1.5">See {mine ? "your" : "the reader’s"} map</Link>
         <CopyLink href={href("/")} />
+        {mine && <Link href={href(`/country/${code}/send`)} className="link py-1.5">Send it to us</Link>}
         <button type="button" className="link py-1.5" onClick={remove}>Remove {mine ? "your" : "this"} version</button>
       </div>
     </div>

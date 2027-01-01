@@ -1,9 +1,9 @@
+import { ADDRESS } from "../lib/contact.ts";
 import { Words } from "./Words.tsx";
 import { AboutPage } from "./AboutPage.tsx";
 
 /** The only page that names the person behind the site. */
 export const RESPONSIBLE = "Marco Bottaro";
-export const ADDRESS = "apps@bottaro.me";
 /** Change this whenever a sentence below changes. */
 const CHANGED = "1 January 2027";
 
@@ -30,11 +30,17 @@ export function PrivacyPage() {
           <Words text="Cloudflare shows us totals, such as the number of visits from each country. If it blocks a request as an attack, it shows us that request and its IP address for up to 31 days. We don’t keep visitor logs of our own. Cloudflare is a US company and may process this data outside the EU, under the EU-US Data Privacy Framework. [How Cloudflare handles data](https://www.cloudflare.com/privacypolicy/)" />
         </p>
         <Part title="When you change a figure">
-          Your figure is kept in the address of the page, and your browser tab remembers that you made it until you close the tab. We don’t save it. The address is part of the page request, so Cloudflare handles it like any other address. Anyone you send the link to can see the figure, so don’t use one you want to keep private.
+          Your figure is kept in the address of the page, and your browser tab remembers that you made it until you close the tab. We don’t save it, and it reaches us only if you send it. The address is part of the page request, so Cloudflare handles it like any other address. Anyone you send the link to can see the figure, so don’t use one you want to keep private.
         </Part>
         <Part title="The country that stands out">
           Your browser’s time zone decides which country is raised when the map opens. This happens on your device. The time zone isn’t sent to us or saved.
         </Part>
+        <Part title="When you send us a figure or a source">
+          The form sends us the country, your figure if you changed one, the link, your message, and your name and email address if you give them. Both are optional, and we use the address only to answer you. All of it reaches us as one email and is kept nowhere else on this site. We rely on our legitimate interest in correcting the map. We delete the email once we have checked the source and answered you, if you asked for an answer.
+        </Part>
+        <p className="mt-2">
+          <Words text="Cloudflare sends that email for us, and Apple’s iCloud holds our mailbox. For 31 days Cloudflare shows us that an email was sent, when, and for which country, without your words or your address. To stop floods of messages, it counts the messages from your IP address for one minute." />
+        </p>
         <Part title="When you write to us">
           <Words text="If you email us, we use your address and message to answer you. We delete them when they are no longer needed for that. Reports made on GitHub are public and follow [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)." />
         </Part>

@@ -1,6 +1,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 import { App } from "../App.tsx";
+import { forgetAll } from "../send/kept.ts";
 import { forgetOpened } from "../state/opened.ts";
 import { SiteProvider } from "../state/site.tsx";
 import { fixedFile } from "./figures.ts";
@@ -12,6 +13,7 @@ export function freshTab() {
   beforeEach(() => {
     sessionStorage.clear();
     forgetOpened();
+    forgetAll();
     vi.stubGlobal("fetch", vi.fn(ok));
     vi.stubGlobal("scrollTo", () => {});
     vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} unobserve() {} });

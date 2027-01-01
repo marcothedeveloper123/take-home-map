@@ -6,6 +6,7 @@ import { FrontPage } from "./front/FrontPage.tsx";
 import { HowPage } from "./how/HowPage.tsx";
 import { outline } from "./map/atlas.ts";
 import { SITE } from "./lib/name.ts";
+import { SendPage } from "./send/SendPage.tsx";
 import { Link } from "./parts/Link.tsx";
 import { noteOpened } from "./state/opened.ts";
 import type { Route } from "./state/route.ts";
@@ -15,6 +16,7 @@ const TITLES = { how: "How we check", credits: "Credits", privacy: "Privacy", mi
 
 function titleOf(route: Route): string {
   if (route.page === "country") return `${outline(route.code)?.name ?? "Not on the map"} · ${SITE}`;
+  if (route.page === "send") return `Send us a figure · ${outline(route.code)?.name ?? "Not on the map"} · ${SITE}`;
   if (route.page === "map") return SITE;
   return `${TITLES[route.page]} · ${SITE}`;
 }
@@ -38,6 +40,7 @@ function Page() {
   }, [opened]);
   if (route.page === "map") return <FrontPage />;
   if (route.page === "country") return <CountryPage code={route.code} from={route.change} />;
+  if (route.page === "send") return <SendPage code={route.code} />;
   if (route.page === "how") return <HowPage />;
   if (route.page === "credits") return <CreditsPage />;
   if (route.page === "privacy") return <PrivacyPage />;

@@ -48,5 +48,5 @@ export default defineConfig(({ mode }) => ({
   preview: { ...lan, port: 4180, strictPort: true },
   // The hosted build has its own folder, so that the two can never be mistaken for each other.
   build: { chunkSizeWarningLimit: 700, outDir: mode === "hosted" ? "dist-hosted" : "dist" },
-  test: { environment: "node", include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"] },
+  test: { environment: "node", include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts", "worker/**/*.test.ts"] },
 }));

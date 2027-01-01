@@ -5,6 +5,7 @@
 @import "tailwindcss";
 @import "./country/slip.css" layer(components);
 @import "./front/poster.css" layer(components);
+@import "./send/send.css" layer(components);
 
 @theme {
   --font-sans: "Barlow Semi Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
@@ -52,7 +53,7 @@
   p, dd, li {
     text-wrap: pretty;
   }
-  a, button, select, input {
+  a, button, select, input, textarea {
     touch-action: manipulation;
   }
   button, select, [role="button"] {
