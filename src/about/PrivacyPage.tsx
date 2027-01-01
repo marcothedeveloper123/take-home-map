@@ -36,7 +36,7 @@ export function PrivacyPage() {
           Your browser’s time zone decides which country is raised when the map opens. This happens on your device. The time zone isn’t sent to us or saved.
         </Part>
         <Part title="When you send us the form">
-          We store the country, our figure at that moment, your figure if you changed one, a link to your map, how you know, and your name and email address if you give them. Both are optional, and we use the address only to answer you. We use the rest to check the figure. We rely on our legitimate interest in correcting the map.
+          We store the country, our figure at that moment, your figure if you changed one, a link to your map, what you tell us about it, and your name and email address if you give them. Both are optional, and we use the address only to answer you. We use the rest to check the figure. We rely on our legitimate interest in correcting the map.
         </Part>
         <p className="mt-2">
           Cloudflare keeps it in a database in the EU until we move it to a file on our own computer. Cloudflare can still restore it for up to 30 days after that. To stop floods of messages, Cloudflare counts the messages from your IP address for one minute.

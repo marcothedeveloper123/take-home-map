@@ -4,7 +4,7 @@ import { expect, vi } from "vitest";
 import { ok } from "./browser.tsx";
 
 /** The one field of the form that must be filled in, and its button. */
-export const how = () => screen.findByLabelText<HTMLTextAreaElement>("How do you know?");
+export const how = () => screen.findByLabelText<HTMLTextAreaElement>(/how do you know\?/i);
 export const press = () => userEvent.click(screen.getByRole("button", { name: "Send" }));
 
 /** Answers the form with these, one for each try, and the figures as usual. */
