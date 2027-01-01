@@ -17,12 +17,13 @@ describe("details first, then another figure", () => {
     expect(within(panel).getByRole("link", { name: "See the full payslip" })).toBeTruthy();
     expect(panel.textContent).not.toMatch(offers);
   });
-  it("offers a better figure only inside an explanation, and starts at that step", async () => {
+  it("offers a better figure only where it explains one, and starts at the step that is open", async () => {
     open("/country/PT");
     const tax = await screen.findByRole("button", { name: "21.5%, Employer records" });
     const better = () => screen.queryAllByText(/better figure/);
     await waitFor(() => expect(document.body.style.background, "Safari’s bars take the page’s colour").not.toBe(""));
-    expect(document.querySelector("main")!.textContent).not.toMatch(/better figure/i);
+    expect(better().map((l) => l.closest(".part")?.querySelector("h2")?.id)).toEqual(["working"]);
+    expect(better()[0]!.getAttribute("href")).toBe("/country/PT?change=amount");
     await userEvent.click(tax);
     expect(tax.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText(/21.5% goes to tax and contributions, for a single person/)).toBeTruthy();
@@ -30,13 +31,19 @@ describe("details first, then another figure", () => {
     expect(better()[0]!.closest(".step")).toBeTruthy();
     expect(better()[0]!.className).toMatch(/^link /);
     await userEvent.click(tax);
-    expect(better()).toHaveLength(0);
+    expect(better().map((l) => l.closest(".step"))).toEqual([null]);
     await userEvent.click(tax);
     await userEvent.click(better()[0]!);
     expect(address()).toBe("/country/PT?change=tax");
     expect(document.activeElement).toBe(screen.getByLabelText("Before or after tax"));
     expect(document.querySelector("[data-own]")).toBeNull();
     expect(better()).toHaveLength(0);
+  });
+  it("starts at the amount from the link under the sum", async () => {
+    open("/country/PT");
+    await userEvent.click(await screen.findByRole("link", { name: "Know a better figure?" }));
+    expect(document.activeElement).toBe(screen.getByLabelText(/The median you know/));
+    expect(screen.queryByText("Know a better figure?")).toBeNull();
   });
   it("explains every step of every country", async () => {
     for (const { code } of fixedAreas) {

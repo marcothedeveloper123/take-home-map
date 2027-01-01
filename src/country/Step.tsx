@@ -11,7 +11,7 @@ export interface Step {
   source: number;
 }
 
-/** What a tapped figure means, and who published it. Only from here can a reader offer another one. */
+/** What a tapped figure means, and who published it. A reader who offers another one from here starts at this step. */
 export function StepDetail({ area, step, better }: { area: Area; step: Step; better?: string }) {
   const s = area.sources[step.source]!;
   const price = step.key === "prices" || step.key === "buys";
