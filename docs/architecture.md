@@ -14,7 +14,7 @@ A reader's own figure enters at step 4. `src/lib/share.ts` writes it into the ad
 
 ## From the form to our file
 
-1. A reader opens the form at `/country/CODE/send`, from their own version of a figure or from the sources on a country's page. The map itself never mentions it. `src/send/` holds the form. What they type stays in the page's memory (`kept.ts`), never in the address or on their device.
+1. A reader opens the form at `/country/CODE/send`, from a version of a figure with "Send it to us", or without a figure from "Tell us what looks wrong". The map itself never mentions it. `src/send/` holds the form. What they type stays in the page's memory (`kept.ts`), never in the address or on their device.
 2. `src/send/letter.ts` checks what they typed. `post.ts` sends it to one address, `/send` under the path the site lives under.
 3. `worker/index.ts` answers that address. It accepts only our own site, limits how often anyone can send, and runs the same check again, because anyone can send it anything.
 4. `worker/row.ts` adds our own figure at that moment and a link to the map, and `store.ts` adds the row to a small database at Cloudflare. The Worker logs nothing, never opens a link in the text, and has no address that gives a row back.
