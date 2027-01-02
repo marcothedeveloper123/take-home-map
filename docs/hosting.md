@@ -75,6 +75,7 @@ The domain serves other sites, so change nothing that applies to all of it.
 
 - **Bot Fight Mode stays off.** It covers the whole domain and can't be limited to one address. It sets the cookie `__cf_bm`, and the privacy page says that we set none.
 - **Web Analytics stays off.** It would make the privacy page wrong. Cloudflare adds its script to every page of this domain by itself, as the first release showed. `no-transform` in `public/_headers` stops that here, and the policy in the same file blocks the script in any case.
+- **Always Use HTTPS stays on.** It is under SSL/TLS, Edge Certificates in Cloudflare's dashboard, and covers the whole domain. Without it the site also answers at `http://`, and a message sent from there isn't encrypted on its way.
 - **Logs stay off** in `wrangler.jsonc`, because the privacy page says that we keep none.
 
 ## More projects on the same host
